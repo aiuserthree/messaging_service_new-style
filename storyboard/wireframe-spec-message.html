@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -8,16 +8,16 @@
     <style>
         .page-nav { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
         .page-nav-btn { padding: 10px 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: white; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
-        .page-nav-btn:hover { border-color: #2563eb; color: #2563eb; }
-        .page-nav-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+        .page-nav-btn:hover { border-color: #7a9e2e; color: #7a9e2e; }
+        .page-nav-btn.active { background: #7a9e2e; color: white; border-color: #7a9e2e; }
         .page-content { display: none; }
         .page-content.active { display: block; }
         .spec-section { display: none; }
         .spec-section.active { display: block; }
         .mock-tabs { display: flex; gap: 0; border-bottom: 1px solid #e2e8f0; margin-bottom: 24px; }
         .mock-tab { padding: 14px 24px; font-size: 14px; font-weight: 500; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
-        .mock-tab:hover { color: #2563eb; }
-        .mock-tab.active { color: #2563eb; border-bottom-color: #2563eb; font-weight: 600; }
+        .mock-tab:hover { color: #7a9e2e; }
+        .mock-tab.active { color: #7a9e2e; border-bottom-color: #7a9e2e; font-weight: 600; }
         .mock-form-container { display: grid; grid-template-columns: 1fr 350px; gap: 24px; }
         .mock-card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .mock-form-group { margin-bottom: 20px; }
@@ -43,14 +43,14 @@
         .mock-template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
         .mock-template-card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; }
         .mock-template-name { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
-        .mock-template-type { display: inline-block; padding: 4px 8px; background: #dbeafe; color: #2563eb; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .mock-template-type { display: inline-block; padding: 4px 8px; background: #f1f8e9; color: #7a9e2e; border-radius: 4px; font-size: 11px; font-weight: 600; }
         .mock-template-content { font-size: 13px; color: #64748b; margin: 12px 0; line-height: 1.5; }
         .mock-template-meta { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
         .mock-template-actions { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
         .mock-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
         .mock-stat-card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px; display: flex; align-items: center; gap: 16px; }
         .mock-stat-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-        .mock-stat-icon.blue { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); }
+        .mock-stat-icon.blue { background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%); }
         .mock-stat-icon.green { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); }
         .mock-stat-icon.orange { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); }
         .mock-stat-icon.red { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); }
@@ -132,7 +132,7 @@
                             <a href="#" class="mock-nav-item">마이페이지</a>
                         </nav>
                         <div class="mock-header-actions">
-                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #2563eb;">1,000,000P</strong></span>
+                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #7a9e2e;">1,000,000P</strong></span>
                             <button class="mock-btn mock-btn-primary" style="padding: 8px 16px; font-size: 13px;">충전하기</button>
                         </div>
                     </div>
@@ -205,7 +205,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div style="margin-top: 8px; font-size: 13px; color: #64748b;">총 <strong style="color: #2563eb;">2</strong>명</div>
+                                    <div style="margin-top: 8px; font-size: 13px; color: #64748b;">총 <strong style="color: #7a9e2e;">2</strong>명</div>
                                 </div>
 
                                 <!-- 6. 메시지 타입 -->
@@ -227,7 +227,7 @@
                                         <button class="mock-var-btn">#{이름}</button>
                                         <button class="mock-var-btn">#{전화번호}</button>
                                         <button class="mock-var-btn">#{변수1}</button>
-                                        <button class="mock-var-btn" style="background: #dbeafe; color: #2563eb;" onclick="goToModal('modal-select-template')">템플릿 선택</button>
+                                        <button class="mock-var-btn" style="background: #f1f8e9; color: #7a9e2e;" onclick="goToModal('modal-select-template')">템플릿 선택</button>
                                     </div>
                                     <textarea class="mock-textarea" placeholder="메시지 내용을 입력하세요"></textarea>
                                     <div style="text-align: right; font-size: 12px; color: #64748b; margin-top: 4px;">0 / 90 바이트</div>
@@ -249,7 +249,7 @@
                                     <div class="mock-cost-row"><span>수신번호 개수</span><span>2명</span></div>
                                     <div class="mock-cost-row"><span>메시지 타입</span><span>SMS</span></div>
                                     <div class="mock-cost-row"><span>단가</span><span>20원</span></div>
-                                    <div class="mock-cost-row total"><span>예상 발송 포인트</span><span style="color: #2563eb; font-size: 18px;">40P</span></div>
+                                    <div class="mock-cost-row total"><span>예상 발송 포인트</span><span style="color: #7a9e2e; font-size: 18px;">40P</span></div>
                                 </div>
 
                                 <!-- 10. 액션 버튼 -->
@@ -292,7 +292,7 @@
                             <a href="#" class="mock-nav-item">마이페이지</a>
                         </nav>
                         <div class="mock-header-actions">
-                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #2563eb;">1,000,000P</strong></span>
+                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #7a9e2e;">1,000,000P</strong></span>
                             <button class="mock-btn mock-btn-primary" style="padding: 8px 16px; font-size: 13px;">충전하기</button>
                         </div>
                     </div>
@@ -376,7 +376,7 @@
                                             <button class="mock-btn mock-btn-outline" style="padding: 6px 12px; font-size: 12px;">중복번호 삭제</button>
                                         </div>
                                     </div>
-                                    <div style="margin-top: 8px; font-size: 13px; color: #64748b;">총 <strong style="color: #2563eb;">2</strong>명</div>
+                                    <div style="margin-top: 8px; font-size: 13px; color: #64748b;">총 <strong style="color: #7a9e2e;">2</strong>명</div>
                                 </div>
 
                                 <!-- 8. 메시지 타입 -->
@@ -398,7 +398,7 @@
                                         <button class="mock-var-btn">#{이름}</button>
                                         <button class="mock-var-btn">#{전화번호}</button>
                                         <button class="mock-var-btn">#{변수1}</button>
-                                        <button class="mock-var-btn" style="background: #dbeafe; color: #2563eb;" onclick="goToModal('modal-select-template')">템플릿 선택</button>
+                                        <button class="mock-var-btn" style="background: #f1f8e9; color: #7a9e2e;" onclick="goToModal('modal-select-template')">템플릿 선택</button>
                                     </div>
                                     <textarea class="mock-textarea" placeholder="메시지 내용을 입력하세요"></textarea>
                                     <div style="font-size: 12px; color: #64748b; margin-top: 4px;">(광고) 문구와 수신거부 안내는 자동 추가됩니다</div>
@@ -421,7 +421,7 @@
                                     <div class="mock-cost-row"><span>수신번호 개수</span><span>2명</span></div>
                                     <div class="mock-cost-row"><span>메시지 타입</span><span>SMS (광고)</span></div>
                                     <div class="mock-cost-row"><span>단가</span><span>20원</span></div>
-                                    <div class="mock-cost-row total"><span>예상 발송 포인트</span><span style="color: #2563eb; font-size: 18px;">40P</span></div>
+                                    <div class="mock-cost-row total"><span>예상 발송 포인트</span><span style="color: #7a9e2e; font-size: 18px;">40P</span></div>
                                 </div>
 
                                 <!-- 12. 액션 버튼 -->
@@ -467,7 +467,7 @@
                             <a href="#" class="mock-nav-item">마이페이지</a>
                         </nav>
                         <div class="mock-header-actions">
-                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #2563eb;">1,000,000P</strong></span>
+                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #7a9e2e;">1,000,000P</strong></span>
                             <button class="mock-btn mock-btn-primary" style="padding: 8px 16px; font-size: 13px;">충전하기</button>
                         </div>
                     </div>
@@ -585,7 +585,7 @@
                             <a href="#" class="mock-nav-item">마이페이지</a>
                         </nav>
                         <div class="mock-header-actions">
-                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #2563eb;">1,000,000P</strong></span>
+                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #7a9e2e;">1,000,000P</strong></span>
                             <button class="mock-btn mock-btn-primary" style="padding: 8px 16px; font-size: 13px;">충전하기</button>
                         </div>
                     </div>
@@ -713,7 +713,7 @@
                                     <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9;"><span style="color: #64748b;">수신번호 개수</span><span>100명</span></div>
                                     <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9;"><span style="color: #64748b;">메시지 타입</span><span>SMS</span></div>
                                     <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9;"><span style="color: #64748b;">발송 시간</span><span>즉시 발송</span></div>
-                                    <div style="display: flex; justify-content: space-between; padding: 12px 0; font-weight: 600;"><span>예상 발송 포인트</span><span style="color: #2563eb; font-size: 18px;">2,000P</span></div>
+                                    <div style="display: flex; justify-content: space-between; padding: 12px 0; font-weight: 600;"><span>예상 발송 포인트</span><span style="color: #7a9e2e; font-size: 18px;">2,000P</span></div>
                                     <div style="background: #fef3c7; padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 13px; color: #92400e;">⚠️ 발송 후에는 취소할 수 없습니다. 수신번호를 다시 한번 확인해주세요.</div>
                                 </div>
                                 <div class="mock-modal-footer">
@@ -1071,7 +1071,7 @@
                 if (modal) {
                     modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     // 하이라이트 효과
-                    modal.style.boxShadow = '0 0 0 4px #2563eb, 0 0 20px rgba(37, 99, 235, 0.5)';
+                    modal.style.boxShadow = '0 0 0 4px #7a9e2e, 0 0 20px rgba(37, 99, 235, 0.5)';
                     setTimeout(() => {
                         modal.style.boxShadow = '';
                     }, 2000);

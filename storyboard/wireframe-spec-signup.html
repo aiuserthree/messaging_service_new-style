@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -8,8 +8,8 @@
     <style>
         .page-nav { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
         .page-nav-btn { padding: 10px 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: white; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
-        .page-nav-btn:hover { border-color: #2563eb; color: #2563eb; }
-        .page-nav-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+        .page-nav-btn:hover { border-color: #7a9e2e; color: #7a9e2e; }
+        .page-nav-btn.active { background: #7a9e2e; color: white; border-color: #7a9e2e; }
         .page-content { display: none; }
         .page-content.active { display: block; }
         .spec-section { display: none; }
@@ -20,20 +20,20 @@
         .step-indicator::before { content: ''; position: absolute; top: 20px; left: 15%; right: 15%; height: 2px; background: #e2e8f0; z-index: 0; }
         .step-item { display: flex; flex-direction: column; align-items: center; z-index: 1; }
         .step-num { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-bottom: 8px; }
-        .step-num.active { background: #2563eb; color: white; }
+        .step-num.active { background: #7a9e2e; color: white; }
         .step-num.completed { background: #10b981; color: white; }
         .step-num.pending { background: white; border: 2px solid #e2e8f0; color: #64748b; }
         .step-label { font-size: 12px; }
-        .step-label.active { color: #2563eb; font-weight: 600; }
+        .step-label.active { color: #7a9e2e; font-weight: 600; }
         .step-label.completed { color: #10b981; }
         .step-label.pending { color: #64748b; }
         .terms-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; max-height: 100px; overflow-y: auto; font-size: 13px; color: #64748b; margin-top: 8px; }
         .member-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
         .member-type-card { border: 2px solid #e2e8f0; border-radius: 16px; padding: 32px; text-align: center; cursor: pointer; transition: all 0.2s; }
-        .member-type-card:hover { border-color: #2563eb; }
-        .member-type-card.selected { border-color: #2563eb; background: rgba(37,99,235,0.05); }
+        .member-type-card:hover { border-color: #7a9e2e; }
+        .member-type-card.selected { border-color: #7a9e2e; background: rgba(37,99,235,0.05); }
         .member-type-icon { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
-        .member-type-icon.blue { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); }
+        .member-type-icon.blue { background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%); }
         .member-type-icon.green { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); }
         .form-group { margin-bottom: 20px; }
         .form-label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
@@ -46,9 +46,9 @@
         .btn-group { display: flex; gap: 12px; margin-top: 32px; }
         .btn-group button { flex: 1; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
         .btn-outline { background: white; border: 1px solid #e2e8f0; color: #1e293b; }
-        .btn-primary { background: #2563eb; border: none; color: white; }
+        .btn-primary { background: #7a9e2e; border: none; color: white; }
         .file-upload { border: 2px dashed #e2e8f0; border-radius: 8px; padding: 32px; text-align: center; cursor: pointer; }
-        .file-upload:hover { border-color: #2563eb; background: rgba(37,99,235,0.02); }
+        .file-upload:hover { border-color: #7a9e2e; background: rgba(37,99,235,0.02); }
     </style>
 </head>
 <body>

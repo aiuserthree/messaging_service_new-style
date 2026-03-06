@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 화면설계서 오버레이 스크립트
  * - 페이지 컴포넌트에 번호 마커 표시
  * - 클릭 시 툴팁으로 기능 설명 표시
@@ -82,7 +82,7 @@
         }
 
         .spec-marker.active {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #7a9e2e 0%, #6d9230 100%);
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
         }
 
@@ -111,7 +111,7 @@
             align-items: center;
             gap: 12px;
             padding: 16px 20px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #7a9e2e 0%, #6d9230 100%);
             border-radius: 12px 12px 0 0;
             color: white;
         }
@@ -120,7 +120,7 @@
             width: 32px;
             height: 32px;
             background: white;
-            color: #2563eb;
+            color: #7a9e2e;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -203,14 +203,14 @@
             content: '•';
             position: absolute;
             left: 0;
-            color: #2563eb;
+            color: #7a9e2e;
         }
 
         .spec-tooltip-tag {
             display: inline-block;
             padding: 2px 8px;
-            background: #dbeafe;
-            color: #2563eb;
+            background: #f1f8e9;
+            color: #7a9e2e;
             border-radius: 4px;
             font-size: 11px;
             font-weight: 600;

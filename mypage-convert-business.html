@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,7 @@
     <script src="js/header.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --primary-color: #2563eb; --success-color: #10b981; --border-color: #e2e8f0; --bg-color: #f8fafc; --surface-color: #fff; --text-primary: #1e293b; --text-secondary: #64748b; --radius-md: 8px; --radius-2xl: 20px; --shadow-card: 0 2px 8px rgba(0,0,0,0.04); }
+        :root { --primary-color: #7a9e2e; --success-color: #10b981; --border-color: #e2e8f0; --bg-color: #f8fafc; --surface-color: #fff; --text-primary: #1e293b; --text-secondary: #64748b; --radius-md: 8px; --radius-2xl: 20px; --shadow-card: 0 2px 8px rgba(0,0,0,0.04); }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; background: var(--bg-color); color: var(--text-primary); }
         .app-container { min-height: 100vh; display: flex; flex-direction: column; }
         .main-content { flex: 1; max-width: 800px; margin: 0 auto; padding: 32px 24px; }
@@ -201,7 +201,8 @@
                     </div>
                     <div class="flex gap-2">
                         <button type="button" class="btn btn-outline" onclick="nextCallerStep(2, -1)">이전</button>
-                        <button type="button" class="btn btn-primary" onclick="nextCallerStep(2)">다음</button>
+                        <button type="button" class="btn btn-primary" id="callerStep2NextBtn" onclick="nextCallerStep(2)">다음</button>
+                        <button type="button" class="btn btn-primary" id="callerStep2SubmitBtn" onclick="submitConvertAndCaller()" style="display: none;">전환 신청 및 발신번호 등록</button>
                     </div>
                 </div>
 
@@ -299,7 +300,28 @@
                 if (badge) { badge.style.display = 'block'; if (text) text.textContent = numberType === 'MOBILE' ? '휴대폰 번호' : '유선번호'; }
             } else { numberType = ''; requiresAuth = false; if (badge) badge.style.display = 'none'; }
             updateAuthSection();
-            if (selectedOwnershipType) selectOwnershipType(selectedOwnershipType);
+            if (selectedOwnershipType) { selectOwnershipType(selectedOwnershipType); updateCallerStepIndicator(); updateCallerStep2Button(); }
+        }
+        function isCallerShortFlow() { return numberType === 'MOBILE' && selectedOwnershipType === 'self'; }
+        function updateCallerStepIndicator() {
+            var short = isCallerShortFlow();
+            var s3 = document.getElementById('callerStep3');
+            var s4 = document.getElementById('callerStep4');
+            if (s3) s3.style.display = short ? 'none' : '';
+            if (s4) s4.style.display = short ? 'none' : '';
+        }
+        function updateCallerStep2Button() {
+            var short = isCallerShortFlow();
+            var nextBtn = document.getElementById('callerStep2NextBtn');
+            var submitBtn = document.getElementById('callerStep2SubmitBtn');
+            if (!nextBtn || !submitBtn) return;
+            if (callerStep === 2 && short && authCompleted) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-flex';
+            } else {
+                nextBtn.style.display = 'inline-flex';
+                submitBtn.style.display = 'none';
+            }
         }
         function updateAuthSection() {
             var authSection = document.getElementById('authSection');
@@ -322,6 +344,7 @@
                 var authStatus = document.getElementById('authStatus');
                 if (authStatus) authStatus.innerHTML = '<div class="auth-completed"><span>인증 완료</span><span style="font-size: 12px; color: var(--text-secondary);">(' + (authInfo.name) + ')</span></div>';
                 if (typeof showToast === 'function') showToast('본인인증이 완료되었습니다.', 'success'); else alert('본인인증 완료');
+                updateCallerStep2Button();
             }, 1000);
         }
         function checkDuplicateNumber() { if (typeof showToast === 'function') showToast('사용 가능한 발신번호입니다.', 'success'); else alert('사용 가능한 발신번호입니다.'); }
@@ -343,6 +366,8 @@
                 doc.innerHTML = '<label class="form-label required">통신서비스 이용증명원</label><div class="file-upload-area"><p>파일 선택</p><input type="file" accept="' + fileAccept + '"></div><label class="form-label required" style="margin-top:16px">위임장</label><div class="file-upload-area"><p>파일 선택</p><input type="file" accept="' + fileAccept + '"></div><label class="form-label required" style="margin-top:16px">위임 업체 사업자등록증</label><div class="file-upload-area"><p>파일 선택</p><input type="file" accept="' + fileAccept + '"></div><label class="form-label required" style="margin-top:16px">수임 업체 사업자등록증</label><div class="file-upload-area"><p>파일 선택</p><input type="file" accept="' + fileAccept + '"></div>';
             }
             updateAuthSection();
+            updateCallerStepIndicator();
+            updateCallerStep2Button();
         }
         function nextCallerStep(step, dir) {
             var d = (dir === -1) ? -1 : 1;
@@ -359,6 +384,7 @@
             document.getElementById('callerStep' + callerStep + 'Content').classList.add('active');
             document.getElementById('callerStep' + callerStep).classList.add('active');
             if (callerStep === 2 && !selectedOwnershipType) selectOwnershipType('self');
+            if (callerStep === 2) { updateCallerStepIndicator(); updateCallerStep2Button(); }
             if (callerStep === 4) {
                 document.getElementById('reviewCompanyName').textContent = document.getElementById('companyName').value || '-';
                 document.getElementById('reviewBusinessNumber').textContent = document.getElementById('businessNumber').value || '-';

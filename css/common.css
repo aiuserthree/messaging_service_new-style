@@ -1,31 +1,31 @@
-/* 공통 디자인 스타일 - 메인페이지 기반 */
+/* 공통 디자인 스타일 - AI Studio 스타일 테마 */
 
-/* CSS 변수 */
+/* CSS 변수 - 톡벨 로고 컬러(눈이 편한 소프트 그린) */
 :root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --secondary-color: #64748b;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
-    --warning-color: #f59e0b;
+    --primary-color: #7a9e2e;
+    --primary-hover: #6d9230;
+    --secondary-color: #5f6368;
+    --success-color: #137333;
+    --danger-color: #d93025;
+    --warning-color: #b06000;
     --purple-color: #7c5cdb;
     --purple-light: #a78bfa;
-    --purple-bg: linear-gradient(135deg, #e8e4f8 0%, #dcd6f0 50%, #d0c8eb 100%);
-    --bg-color: #f8fafc;
+    --purple-bg: #e8e0ec;
+    --bg-color: #f8f9fa;
     --surface-color: #ffffff;
-    --border-color: #e2e8f0;
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --text-muted: #94a3b8;
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --border-color: #dadce0;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --text-muted: #80868b;
+    --shadow-sm: 0 1px 2px 0 rgba(60, 64, 67, 0.06);
+    --shadow-md: 0 1px 3px 1px rgba(60, 64, 67, 0.1), 0 2px 6px 2px rgba(60, 64, 67, 0.06);
+    --shadow-lg: 0 1px 3px 1px rgba(60, 64, 67, 0.15), 0 4px 8px 3px rgba(60, 64, 67, 0.1);
+    --shadow-card: 0 1px 2px 0 rgba(60, 64, 67, 0.06), 0 1px 3px 1px rgba(60, 64, 67, 0.04);
     --radius-sm: 4px;
     --radius-md: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
-    --radius-2xl: 20px;
+    --radius-2xl: 16px;
 }
 
 /* 기본 리셋 */
@@ -80,10 +80,18 @@ body {
 }
 
 .logo h1 {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 500;
     color: var(--primary-color);
     margin: 0;
+}
+
+.logo img.header-logo,
+.logo .header-logo {
+    height: 24px !important;
+    width: auto;
+    max-height: 24px;
+    display: block;
 }
 
 .logo a {
@@ -126,7 +134,7 @@ body {
 }
 
 .nav-item.active {
-    background-color: rgba(37, 99, 235, 0.1);
+    background-color: #f1f8e9;
     color: var(--primary-color);
     text-decoration: none !important;
 }
@@ -169,7 +177,7 @@ body {
     position: absolute;
     top: 100%;
     left: 0;
-    margin-top: 8px;
+    margin-top: 6px;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -177,10 +185,10 @@ body {
     min-width: 180px;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
     transition: all 0.2s;
     z-index: 1000;
-    padding: 8px 0;
+    padding: 6px 0;
 }
 
 .nav-item.open .nav-dropdown {
@@ -206,7 +214,7 @@ body {
 }
 
 .nav-dropdown-item.active {
-    background-color: rgba(37, 99, 235, 0.1);
+    background-color: #f1f8e9;
     color: var(--primary-color);
     font-weight: 500;
     text-decoration: none !important;
@@ -233,7 +241,7 @@ body {
 }
 
 .balance-info:hover {
-    background-color: #e2e8f0;
+    background-color: #e8eaed;
     border-color: var(--border-color);
 }
 
@@ -262,7 +270,7 @@ body {
     top: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%);
-    background: #1e293b;
+    background: #202124;
     color: white;
     padding: 16px;
     border-radius: 8px;
@@ -292,7 +300,7 @@ body {
     left: 50%;
     transform: translateX(-50%);
     border: 8px solid transparent;
-    border-bottom-color: #1e293b;
+    border-bottom-color: #202124;
 }
 
 /* 메인 컨텐츠 */
@@ -312,10 +320,11 @@ body {
 }
 
 .page-header h2 {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 26px;
+    font-weight: 500;
     color: var(--text-primary);
     margin-bottom: 8px;
+    letter-spacing: -0.02em;
 }
 
 .page-description {
@@ -323,12 +332,12 @@ body {
     font-size: 14px;
 }
 
-/* 카드 - 새 디자인 */
+/* 카드 - AI Studio 스타일 */
 .card {
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-2xl);
-    padding: 28px;
+    border-radius: var(--radius-lg);
+    padding: 24px;
     box-shadow: var(--shadow-card);
 }
 
@@ -336,14 +345,14 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .card-title {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 500;
     color: var(--text-primary);
 }
 
@@ -352,16 +361,16 @@ body {
     color: var(--text-secondary);
 }
 
-/* 버튼 - 새 디자인 */
+/* 버튼 - AI Studio 스타일 */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 24px;
+    padding: 10px 24px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     border: none;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     cursor: pointer;
     transition: all 0.2s;
     text-decoration: none;
@@ -376,13 +385,12 @@ body {
 .btn-primary {
     background-color: var(--primary-color);
     color: white;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    box-shadow: none;
 }
 
 .btn-primary:hover:not(:disabled) {
     background-color: var(--primary-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
 
 .btn-secondary {
@@ -402,7 +410,7 @@ body {
 
 .btn-outline:hover:not(:disabled) {
     background-color: var(--bg-color);
-    border-color: #cbd5e1;
+    border-color: #bdc1c6;
 }
 
 .btn-danger {
@@ -434,7 +442,7 @@ body {
 .form-label {
     display: block;
     margin-bottom: 8px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-primary);
     font-size: 14px;
 }
@@ -448,13 +456,13 @@ body {
 .form-select,
 .form-textarea {
     width: 100%;
-    padding: 12px 16px;
+    padding: 10px 14px;
     font-size: 14px;
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     background-color: var(--surface-color);
     color: var(--text-primary);
-    transition: all 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-input:focus,
@@ -462,7 +470,7 @@ body {
 .form-textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 2px rgba(107, 142, 35, 0.2);
 }
 
 .form-textarea {
@@ -494,13 +502,13 @@ body {
 }
 
 .tab-item {
-    padding: 14px 24px;
+    padding: 12px 20px;
     background: none;
     border: none;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 500;
     color: var(--text-secondary);
     transition: all 0.2s;
 }
@@ -525,8 +533,9 @@ body {
 /* 테이블 - 새 디자인 */
 .table-container {
     overflow-x: auto;
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
 }
 
 .table {
@@ -543,14 +552,14 @@ body {
 }
 
 .table th {
-    background-color: #f8fafc;
-    font-weight: 600;
+    background-color: var(--bg-color);
+    font-weight: 500;
     color: var(--text-primary);
     font-size: 13px;
 }
 
 .table tbody tr:hover {
-    background-color: #fafbfc;
+    background-color: #f8f9fa;
 }
 
 .table tbody tr:last-child td {
@@ -568,27 +577,27 @@ body {
 }
 
 .badge-primary {
-    background-color: rgba(37, 99, 235, 0.1);
+    background-color: #f1f8e9;
     color: var(--primary-color);
 }
 
 .badge-success {
-    background-color: rgba(16, 185, 129, 0.1);
+    background-color: #e6f4ea;
     color: var(--success-color);
 }
 
 .badge-danger {
-    background-color: rgba(239, 68, 68, 0.1);
+    background-color: #fce8e6;
     color: var(--danger-color);
 }
 
 .badge-warning {
-    background-color: rgba(245, 158, 11, 0.1);
+    background-color: #fef7e0;
     color: var(--warning-color);
 }
 
 .badge-secondary {
-    background-color: rgba(100, 116, 139, 0.1);
+    background-color: #f1f3f4;
     color: var(--secondary-color);
 }
 
@@ -601,26 +610,26 @@ body {
 }
 
 .alert-info {
-    background-color: rgba(37, 99, 235, 0.1);
-    border: 1px solid rgba(37, 99, 235, 0.2);
+    background-color: #f1f8e9;
+    border: 1px solid #c5e1a5;
     color: var(--primary-color);
 }
 
 .alert-warning {
-    background-color: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(245, 158, 11, 0.2);
+    background-color: #fef7e0;
+    border: 1px solid #f9e076;
     color: var(--warning-color);
 }
 
 .alert-danger {
-    background-color: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    background-color: #fce8e6;
+    border: 1px solid #f5c6c6;
     color: var(--danger-color);
 }
 
 .alert-success {
-    background-color: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.2);
+    background-color: #e6f4ea;
+    border: 1px solid #b7e1cd;
     color: var(--success-color);
 }
 
@@ -644,7 +653,8 @@ body {
 
 .modal {
     background-color: var(--surface-color);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
     box-shadow: var(--shadow-lg);
     max-width: 600px;
     width: 90%;
@@ -661,8 +671,8 @@ body {
 }
 
 .modal-title {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 500;
 }
 
 .modal-close {
@@ -730,10 +740,11 @@ body {
 /* 필터 섹션 */
 .filter-section {
     margin-bottom: 24px;
-    padding: 20px;
+    padding: 18px 20px;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
 }
 
 .filter-row {
@@ -753,8 +764,8 @@ body {
 .stat-card {
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-2xl);
-    padding: 24px;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
     display: flex;
     align-items: center;
     gap: 16px;
@@ -762,25 +773,26 @@ body {
 }
 
 .stat-icon {
-    font-size: 40px;
-    width: 64px;
-    height: 64px;
+    font-size: 36px;
+    width: 56px;
+    height: 56px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #e8e4f8 0%, #dcd6f0 100%);
-    border-radius: 50%;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
 }
 
 .stat-content h3 {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-secondary);
     margin-bottom: 4px;
 }
 
 .stat-value {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 500;
     color: var(--text-primary);
 }
 
@@ -875,7 +887,7 @@ body {
 
 .page-btn:hover {
     background-color: var(--bg-color);
-    border-color: #cbd5e1;
+    border-color: #bdc1c6;
 }
 
 .page-btn.active {
@@ -894,10 +906,11 @@ body {
     position: fixed;
     top: 20px;
     right: 20px;
-    padding: 16px 24px;
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
+    padding: 12px 20px;
+    background-color: var(--text-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     z-index: 2000;
     animation: slideIn 0.3s ease;

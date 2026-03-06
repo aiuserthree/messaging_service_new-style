@@ -6,60 +6,24 @@
     <title>메인 - 메시징 서비스</title>
     <script src="js/header.js"></script>
     <style>
-/* 공통 스타일 */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --secondary-color: #64748b;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
-    --warning-color: #f59e0b;
-    --purple-color: #2563eb;
-    --purple-light: #3b82f6;
-    --bg-color: #f8fafc;
-    --surface-color: #ffffff;
-    --border-color: #e2e8f0;
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --text-muted: #94a3b8;
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #1a1a1a;
+    background: #f5f5f7;
     line-height: 1.6;
-    color: var(--text-primary);
-    background-color: var(--bg-color);
+    -webkit-font-smoothing: antialiased;
 }
 
-.app-container {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* 헤더 */
+/* GNB - message-send-general.html과 동일 스타일 */
 .header {
-    background-color: var(--surface-color);
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     position: sticky;
     top: 0;
     z-index: 100;
 }
-
 .header-content {
     max-width: 1400px;
     margin: 0 auto;
@@ -69,24 +33,9 @@ body {
     justify-content: space-between;
     height: 64px;
 }
-
-.logo h1 {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin: 0;
-}
-
-.logo a {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-}
-
-.logo a:hover h1 {
-    opacity: 0.8;
-}
-
+.header .logo h1 { font-size: 28px; font-weight: 700; color: #7a9e2e; margin: 0; }
+.header .logo a { text-decoration: none; color: inherit; display: block; }
+.header .logo a:hover h1 { opacity: 0.8; }
 .main-nav {
     display: flex;
     gap: 4px;
@@ -94,63 +43,45 @@ body {
     justify-content: center;
     position: relative;
 }
-
-.nav-item {
+.header .nav-item {
     padding: 8px 16px;
     text-decoration: none;
-    color: var(--text-secondary);
+    color: #64748b;
+    font-size: 14px;
     font-weight: 500;
-    border-radius: var(--radius-md);
+    border-radius: 8px;
     transition: all 0.2s;
     position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
 }
-
-.nav-item:hover {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-}
-
-.nav-item.active {
-    background-color: rgba(37, 99, 235, 0.1);
-    color: var(--primary-color);
-}
-
-.nav-item.has-dropdown {
-    position: relative;
-}
-
-.nav-item.has-dropdown .nav-link::after {
+.header .nav-item:hover { background-color: #f8fafc; color: #1e293b; }
+.header .nav-item.active { background-color: rgba(122, 158, 46, 0.1); color: #7a9e2e; }
+.header .nav-item.has-dropdown { position: relative; }
+.header .nav-item.has-dropdown .nav-link::after {
     content: '▼';
     font-size: 10px;
     margin-left: 4px;
     transition: transform 0.2s;
     display: inline-block;
 }
-
-.nav-item.has-dropdown.open .nav-link::after {
-    transform: rotate(180deg);
-}
-
-.nav-item.has-dropdown .nav-link {
+.header .nav-item.has-dropdown.open .nav-link::after { transform: rotate(180deg); }
+.header .nav-item.has-dropdown .nav-link {
     text-decoration: none;
     color: inherit;
     display: flex;
     align-items: center;
 }
-
-/* 드롭다운 메뉴 */
-.nav-dropdown {
+.header .nav-dropdown {
     position: absolute;
     top: 100%;
     left: 0;
     margin-top: 8px;
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     min-width: 180px;
     opacity: 0;
     visibility: hidden;
@@ -159,1572 +90,37 @@ body {
     z-index: 1000;
     padding: 8px 0;
 }
-
-.nav-item.open .nav-dropdown {
+.header .nav-item.open .nav-dropdown {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
-
-.nav-dropdown-item {
+.header .nav-dropdown-item {
     display: block;
     padding: 10px 20px;
     text-decoration: none;
-    color: var(--text-primary);
+    color: #1e293b;
     font-size: 14px;
     transition: all 0.2s;
 }
-
-.nav-dropdown-item:hover {
-    background-color: var(--bg-color);
-    color: var(--primary-color);
-}
-
-.nav-dropdown-item.active {
-    background-color: rgba(37, 99, 235, 0.1);
-    color: var(--primary-color);
+.header .nav-dropdown-item:hover { background-color: #f8fafc; color: #7a9e2e; }
+.header .nav-dropdown-item.active {
+    background-color: rgba(122, 158, 46, 0.1);
+    color: #7a9e2e;
     font-weight: 600;
 }
-
-.header-actions {
+.header .header-actions { display: flex; align-items: center; gap: 16px; }
+.header .balance-info {
     display: flex;
     align-items: center;
-    gap: 16px;
-}
-
-.balance-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    background-color: var(--bg-color);
-    border-radius: var(--radius-md);
-}
-
-.balance-label {
-    font-size: 12px;
-    color: var(--text-secondary);
-}
-
-.balance-amount {
-    font-weight: 600;
-    color: var(--primary-color);
-}
-
-/* 발신번호 등록 고정 띠배너 (로그인 후 대시보드) */
-.caller-register-banner-wrap {
-    position: sticky;
-    top: 64px;
-    z-index: 99;
-    background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
-    border-bottom: 1px solid #f59e0b;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
-}
-.caller-register-banner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-.caller-register-banner-text {
-    font-size: 14px;
-    font-weight: 600;
-    color: #92400e;
-}
-.caller-register-banner .btn {
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    background: #d97706;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-.caller-register-banner .btn:hover {
-    background: #b45309;
-}
-
-/* 메인 컨텐츠 */
-.main-content {
-    flex: 1;
-    max-width: 1400px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 32px 24px;
-}
-
-/* 환영 헤더 - 새 디자인 */
-.welcome-header {
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
-    border-radius: 20px;
-    padding: 28px 32px;
-    margin-bottom: 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #1e293b;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.welcome-message {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.quick-actions-header {
-    display: flex;
-    gap: 12px;
-}
-
-.quick-action-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 20px;
-    background-color: #ffffff;
-    border-radius: 12px;
-    color: #1e293b;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-
-.quick-action-link:hover {
+    gap: 6px;
+    padding: 6px 12px;
     background-color: #f8fafc;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.quick-action-link span:last-child {
-    color: #2563eb;
-    font-size: 16px;
-}
-
-/* 대시보드 요약 (회원유형·등급·잔액·발송가능건수) */
-.dashboard-summary {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 28px 32px;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-.dashboard-summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.4fr 2fr;
-    gap: 0;
-    align-items: center;
-    min-height: 56px;
-}
-.dashboard-summary-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-left: 24px;
-    border-left: 1px solid #e2e8f0;
-}
-.dashboard-summary-item:first-child {
-    padding-left: 0;
-    border-left: none;
-}
-.dashboard-summary-label {
-    font-size: 12px;
-    color: #64748b;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-}
-.dashboard-summary-value {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1e293b;
-    letter-spacing: -0.02em;
-    line-height: 1.4;
-}
-.dashboard-summary-balance-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e293b;
-}
-.dashboard-summary-balance-row span.unit {
-    font-size: 13px;
-    font-weight: 500;
-    color: #64748b;
-    margin-left: 2px;
-}
-#dashboardBalance {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-.dashboard-summary-balance-line {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-.dashboard-summary-balance-line .dashboard-summary-balance-row {
-    margin: 0;
-}
-.dashboard-summary-dedicated-account {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid #e2e8f0;
-    font-size: 12px;
-    color: #64748b;
-}
-.dashboard-summary-dedicated-account-label {
-    font-weight: 600;
-    color: #475569;
-    margin-bottom: 4px;
-}
-.dashboard-summary-dedicated-account-content {
-    font-size: 12px;
-    line-height: 1.5;
-}
-.dashboard-summary-caller-count-link {
-    color: var(--primary-color);
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-}
-.dashboard-summary-caller-count-link:hover {
-    text-decoration: underline;
-}
-.dashboard-summary-send-counts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-}
-.dashboard-summary-send-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background: #ffffff;
-    border-radius: 10px;
-    font-size: 13px;
-    color: #475569;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-.dashboard-summary-send-badge span:last-child {
-    font-weight: 700;
-    color: #2563eb;
-}
-@media (max-width: 1024px) {
-    .dashboard-summary-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .dashboard-summary-item {
-        padding-left: 0;
-        border-left: none;
-        padding-top: 16px;
-        padding-bottom: 16px;
-        border-top: 1px solid #e2e8f0;
-    }
-    .dashboard-summary-item:nth-child(1),
-    .dashboard-summary-item:nth-child(2) {
-        border-top: none;
-    }
-    .dashboard-summary-item:nth-child(odd) {
-        padding-right: 20px;
-    }
-}
-@media (max-width: 600px) {
-    .dashboard-summary {
-        padding: 20px 20px;
-    }
-    .dashboard-summary-grid {
-        grid-template-columns: 1fr;
-    }
-    .dashboard-summary-item {
-        border-top: 1px solid #e2e8f0;
-        padding-top: 16px;
-        padding-bottom: 16px;
-    }
-    .dashboard-summary-item:first-child {
-        padding-top: 0;
-        border-top: none;
-    }
-}
-
-/* 그리드 레이아웃 */
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.dashboard-grid-7-3 {
-    display: grid;
-    grid-template-columns: 7fr 3fr;
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.dashboard-grid-3-7 {
-    display: grid;
-    grid-template-columns: 3fr 7fr;
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.dashboard-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.dashboard-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-/* 카드 */
-.card {
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    box-shadow: var(--shadow-sm);
-}
-
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.card-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.card-update-time {
-    font-size: 12px;
-    color: var(--text-secondary);
-}
-
-/* 최근 30일 발송 성공률 카드 - 새로운 디자인 */
-.success-rate-card {
-    background: linear-gradient(135deg, #f8f9fb 0%, #f1f4f9 100%);
-    border-radius: 20px;
-    padding: 32px 40px;
-    margin-bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 48px;
-    position: relative;
-    border: none;
-    box-shadow: none;
-}
-
-.success-rate-card .card-header-info {
-    position: absolute;
-    top: 24px;
-    left: 40px;
-    right: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.success-rate-card .card-title-text {
-    font-size: 20px;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.success-rate-card .update-time {
-    font-size: 13px;
-    color: #94a3b8;
-}
-
-/* 게이지 차트 영역 */
-.gauge-container {
-    flex-shrink: 0;
-    margin-top: 32px;
-}
-
-.gauge-wrapper {
-    position: relative;
-    width: 220px;
-    height: 130px;
-}
-
-.gauge-svg {
-    width: 220px;
-    height: 130px;
-    overflow: visible;
-}
-
-.gauge-bg {
-    fill: none;
-    stroke: #e0eaf5;
-    stroke-width: 24;
-    stroke-linecap: round;
-}
-
-.gauge-fill {
-    fill: none;
-    stroke: url(#gaugeGradient);
-    stroke-width: 24;
-    stroke-linecap: round;
-    transition: stroke-dasharray 1s ease-out;
-}
-
-.gauge-text {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-}
-
-.gauge-label {
-    font-size: 13px;
-    color: #64748b;
-    margin-bottom: 2px;
-}
-
-.gauge-value {
-    font-size: 42px;
-    font-weight: 800;
-    color: #1e293b;
-    line-height: 1;
-}
-
-/* 통계 그리드 영역 */
-.stats-grid-container {
-    flex: 1;
-    margin-top: 32px;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 12px;
-}
-
-.stat-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 18px;
-    background: #ffffff;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.stat-icon-wrapper {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.stat-icon-wrapper.total {
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-}
-
-.stat-icon-wrapper.success {
-    background: linear-gradient(135deg, #d4f5e0 0%, #b8ecc8 100%);
-}
-
-.stat-icon-wrapper.failed {
-    background: linear-gradient(135deg, #ffd9d9 0%, #ffcaca 100%);
-}
-
-.stat-icon-wrapper.pending {
-    background: linear-gradient(135deg, #fff0d4 0%, #ffe4b8 100%);
-}
-
-.stat-icon-wrapper.sending {
-    background: linear-gradient(135deg, #fff8d4 0%, #fff0b8 100%);
-}
-
-.stat-icon-wrapper svg {
-    width: 22px;
-    height: 22px;
-}
-
-.stat-icon-wrapper.total svg {
-    color: #2563eb;
-}
-
-.stat-icon-wrapper.success svg {
-    color: #10b981;
-}
-
-.stat-icon-wrapper.failed svg {
-    color: #ef4444;
-}
-
-.stat-icon-wrapper.pending svg {
-    color: #f59e0b;
-}
-
-.stat-icon-wrapper.sending svg {
-    color: #d4a00a;
-}
-
-.stat-info {
-    display: flex;
-    flex-direction: column;
-}
-
-.stat-label {
-    font-size: 12px;
-    color: #94a3b8;
-    margin-bottom: 2px;
-}
-
-.stat-number {
-    font-size: 22px;
-    font-weight: 700;
-    color: #1e293b;
-    line-height: 1.2;
-}
-
-/* 발송 목록 보기 버튼 */
-.view-list-btn {
-    padding: 14px 20px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e293b;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    text-decoration: none;
-}
-
-.view-list-btn:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-}
-
-.view-list-btn svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* 나의 사용 통계 카드 - 새 디자인 */
-.my-usage-stats-card {
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
-    border-radius: 20px;
-    padding: 28px;
-    border: none;
-    box-shadow: none;
-}
-
-.my-usage-stats-card .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    border: none;
-    padding: 0;
-}
-
-.my-usage-stats-card .card-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.my-usage-stats-card .card-update-time {
-    font-size: 13px;
-    color: #64748b;
-}
-
-.usage-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-}
-
-.usage-stat-card {
-    background: #2563eb;
-    border-radius: 16px;
-    padding: 20px;
-    color: white;
-    position: relative;
-    overflow: hidden;
-    min-height: 100px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-}
-
-.usage-stat-card::after {
-    content: '';
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.2);
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
-
-.usage-stat-card::before {
-    content: '↗';
-    position: absolute;
-    top: 19px;
-    right: 20px;
-    font-size: 14px;
-    color: white;
-    z-index: 2;
-}
-
-.usage-stat-card.no-arrow::after,
-.usage-stat-card.no-arrow::before {
-    display: none;
-}
-
-.usage-stat-card.white {
-    background: #ffffff;
-    color: var(--text-primary);
-    border: none;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.usage-stat-card.white::after {
-    background: #f3f4f6;
-}
-
-.usage-stat-card.white::before {
-    color: #374151;
-}
-
-.usage-stat-card.clickable {
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.usage-stat-card.clickable:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.usage-stat-value {
-    font-size: 36px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    line-height: 1;
-}
-
-.usage-stat-label {
-    font-size: 13px;
-    opacity: 0.9;
-}
-
-/* 상담 카드 - 새 디자인 */
-.consultation-card {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 28px 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 280px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.consultation-title-section {
-    text-align: center;
-    margin-bottom: 16px;
-}
-
-.consultation-title-line1 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 4px;
-    line-height: 1.4;
-}
-
-.consultation-title-line2 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1e293b;
-    line-height: 1.4;
-}
-
-.consultation-illustration {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 16px 0;
-    position: relative;
-    height: 120px;
-}
-
-.consultation-illustration-circle {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.2);
-}
-
-.consultation-illustration-content {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.consultation-hand-paper {
-    font-size: 56px;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-    transform: rotate(-5deg);
-}
-
-.consultation-speech-bubble {
-    position: absolute;
-    right: -12px;
-    top: 8px;
-    font-size: 32px;
-    z-index: 3;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-    animation: float 3s ease-in-out infinite;
-    background: #3b82f6;
-    border-radius: 8px;
-    padding: 4px 6px;
-    line-height: 1;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-5px);
-    }
-}
-
-.consultation-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 28px;
-    background-color: #374151;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    width: auto;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-.consultation-btn:hover {
-    background-color: #1f2937;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-/* 모달 */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-}
-
-.modal-overlay.active {
-    display: flex;
-}
-
-.modal {
-    background-color: var(--surface-color);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    max-width: 600px;
-    width: 90%;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.modal-header {
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.modal-title {
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.modal-close {
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: var(--text-secondary);
-    padding: 0;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-close:hover {
-    color: var(--text-primary);
-}
-
-.modal-body {
-    padding: 24px;
-}
-
-.modal-footer {
-    padding: 16px 24px;
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-}
-
-/* 배너 캐러셀 - 새 디자인 */
-.banner-carousel {
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    height: 100%;
-    min-height: 200px;
-}
-
-.banner-slides {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-.banner-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
-.banner-slide.active {
-    opacity: 1;
-    z-index: 1;
-}
-
-.banner-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.8);
-    color: #374151;
-    border: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.banner-nav:hover {
-    background: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.banner-nav.prev {
-    left: 16px;
-}
-
-.banner-nav.next {
-    right: 16px;
-}
-
-/* 마케팅 인사이트 카드 - 새 디자인 */
-.insight-card {
-    border-radius: 20px;
-    padding: 32px 48px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    overflow: hidden;
-    width: 100%;
-    height: 100%;
-}
-
-.banner-guide {
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
-}
-
-.banner-event {
-    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
-}
-
-.insight-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 2;
-}
-
-.insight-main-text {
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.banner-guide .insight-main-text,
-.banner-event .insight-main-text {
-    color: var(--text-primary);
-}
-
-.insight-subtitle {
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.banner-guide .insight-subtitle,
-.banner-event .insight-subtitle {
-    color: var(--text-primary);
-    opacity: 0.8;
-}
-
-.insight-gift-icon {
-    font-size: 18px;
-}
-
-.insight-link {
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 14px;
-    margin-top: 4px;
-}
-
-.banner-guide .insight-link,
-.banner-event .insight-link {
-    color: var(--purple-color);
-    opacity: 1;
-}
-
-.insight-link:hover {
-    opacity: 1;
-    text-decoration: underline;
-}
-
-.insight-illustration {
-    flex-shrink: 0;
-    position: relative;
-    width: 140px;
-    height: 140px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-}
-
-.insight-money {
-    font-size: 100px;
-    position: relative;
-    z-index: 1;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-}
-
-.insight-stars {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-}
-
-.insight-stars .star {
-    position: absolute;
-    font-size: 20px;
-    animation: twinkle 2s infinite;
-}
-
-.insight-stars .star:nth-child(1) {
-    top: 10%;
-    left: 20%;
-    animation-delay: 0s;
-}
-
-.insight-stars .star:nth-child(2) {
-    top: 60%;
-    right: 10%;
-    animation-delay: 0.5s;
-}
-
-.insight-stars .star:nth-child(3) {
-    bottom: 20%;
-    left: 30%;
-    animation-delay: 1s;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.2); }
-}
-
-.insight-book {
-    font-size: 80px;
-    position: relative;
-    z-index: 1;
-}
-
-.insight-bulb {
-    font-size: 50px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-}
-
-.banner-guide .insight-book {
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-}
-
-.banner-guide .insight-bulb {
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-}
-
-.insight-indicator {
-    position: absolute;
-    bottom: 16px;
-    right: 16px;
-    font-size: 12px;
-    padding: 6px 12px;
-    border-radius: 20px;
-    z-index: 3;
-}
-
-.insight-indicator {
-    display: none;
-}
-
-/* 공지사항 카드 - 새 디자인 */
-.notice-card {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 28px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.notice-card .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    padding: 0;
-    border: none;
-}
-
-.notice-card .card-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.notice-card .more-link {
-    font-size: 13px;
-    color: #64748b;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s;
-}
-
-.notice-card .more-link:hover {
-    color: #2563eb;
-}
-
-.notice-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.notice-item {
-    border-bottom: 1px solid #f1f5f9;
-    padding: 14px 0;
-}
-
-.notice-item:last-child {
-    border-bottom: none;
-}
-
-.notice-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    text-decoration: none;
-    color: #1e293b;
-    transition: all 0.2s;
-    padding: 2px 0;
-}
-
-.notice-link:hover {
-    color: #2563eb;
-}
-
-.notice-title {
-    font-size: 14px;
-    font-weight: 500;
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    margin-right: 12px;
-}
-
-.notice-date {
-    font-size: 12px;
-    color: #94a3b8;
-    flex-shrink: 0;
-}
-
-/* 포인트(잔액) 카드 - 새 디자인 */
-.points-card {
-    padding: 28px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    display: flex;
-    flex-direction: column;
-}
-
-.balance-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-.balance-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.balance-content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    flex: 1;
-}
-
-.balance-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    background: #f8fafc;
-    border-radius: 12px;
-}
-
-.balance-item-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.balance-item-label > span {
-    font-size: 15px;
-    font-weight: 600;
-    color: #1e293b;
-}
-
-.balance-item-value {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.balance-badge {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.balance-badge-point {
-    background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
-    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
-}
-
-.balance-badge-credit {
-    background: linear-gradient(135deg, #93c5fd 0%, #3b82f6 100%);
-    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
-}
-
-.balance-badge-letter {
-    font-size: 14px;
-    font-weight: 700;
-    color: white;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-.balance-item-value .balance-amount {
-    font-size: 22px;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.points-btn-large {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 16px 24px;
-    background-color: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-    cursor: pointer;
-    margin-top: auto;
-    box-shadow: 0 2px 8px rgba(124, 92, 219, 0.25);
-}
-
-.points-btn-large:hover {
-    background-color: #1d4ed8;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(124, 92, 219, 0.35);
-}
-
-.points-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 24px;
-    background-color: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    width: 100%;
-    box-shadow: 0 2px 8px rgba(124, 92, 219, 0.25);
-}
-
-.points-btn:hover {
-    background-color: #1d4ed8;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(124, 92, 219, 0.35);
-}
-
-/* 할인 포인트 카드 */
-.discount-card {
-    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-}
-
-.discount-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.discount-icon {
-    font-size: 32px;
-    color: var(--danger-color);
-}
-
-.discount-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.discount-value {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 20px;
-}
-
-.discount-actions {
-    display: flex;
-    gap: 12px;
-}
-
-.discount-btn {
-    flex: 1;
-    padding: 10px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    background-color: var(--surface-color);
-    color: var(--text-primary);
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    text-align: center;
-}
-
-.discount-btn:hover {
-    border-color: var(--primary-color);
-    background-color: var(--bg-color);
-}
-
-.discount-btn.primary {
-    background-color: var(--purple-color);
-    color: white;
-    border-color: var(--purple-color);
-}
-
-.discount-btn.primary:hover {
-    background-color: var(--purple-light);
-}
-
-/* 메시지 통계 카드 - 새 디자인 (2단 그리드) */
-.message-stats-card {
-    padding: 28px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    display: flex;
-    flex-direction: column;
-}
-
-.message-stats-card .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    padding: 0;
-    border: none;
-}
-
-.message-stats-card .card-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1e293b;
-}
-
-.message-stats-card .card-update-time {
-    font-size: 13px;
-    color: #94a3b8;
-}
-
-.message-stats-summary {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 16px;
-    text-align: center;
-    color: #1e293b;
-    padding: 12px;
-    background: #f8fafc;
-    border-radius: 12px;
-}
-
-.message-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    flex: 1;
-}
-
-.message-stat-card {
-    background: #f8fafc;
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 70px;
-}
-
-.message-stat-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 8px;
-}
-
-.message-stat-label {
-    font-size: 13px;
-    color: #64748b;
-    font-weight: 500;
-}
-
-.message-stat-value {
-    font-size: 13px;
-    font-weight: 700;
-    color: #2563eb;
-}
-
-.message-stat-value.zero {
-    color: #94a3b8;
-}
-
-.message-stat-bar-container {
-    height: 8px;
-    background-color: #e2e8f0;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.message-stat-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
-    border-radius: 4px;
-    transition: width 0.5s ease;
-}
-
-.message-stat-bar.gray {
-    background: #d1d5db;
-}
-
-/* 포인트 & 메시지 카드 높이 맞춤 */
-.dashboard-grid-3-7 {
-    display: grid;
-    grid-template-columns: 3fr 7fr;
-    gap: 24px;
-    margin-bottom: 24px;
-    align-items: stretch;
-}
-
-.points-card {
-    display: flex;
-    flex-direction: column;
-}
-
-/* 입력 필드 */
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-    color: var(--text-primary);
-}
-
-.form-label.required::after {
-    content: ' *';
-    color: var(--danger-color);
-}
-
-.form-input,
-.form-select,
-.form-textarea {
-    width: 100%;
-    padding: 10px 12px;
-    font-size: 14px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    background-color: var(--surface-color);
-    color: var(--text-primary);
-    transition: all 0.2s;
-}
-
-.form-input:focus,
-.form-select:focus,
-.form-textarea:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-}
-
-.form-textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-/* 버튼 */
-.btn {
+.header .balance-label { font-size: 12px; color: #64748b; }
+.header .balance-amount { font-size: 14px; font-weight: 600; color: #7a9e2e; }
+.header .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1732,662 +128,595 @@ body {
     font-size: 14px;
     font-weight: 500;
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
     text-decoration: none;
     gap: 8px;
 }
+.header .btn-primary { background: #7a9e2e; color: #fff; }
+.header .btn-primary:hover { background: #6d9230; }
+.header .btn-outline { background: transparent; border: 1px solid #e2e8f0; color: #1e293b; }
+.header .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+/* 헤더 외 본문 버튼용 (기존 유지) */
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; font-size: 13px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s; text-decoration: none; gap: 6px; }
+.btn-primary { background: #7a9e2e; color: #fff; }
+.btn-primary:hover { background: #6d9230; }
+.btn-outline { background: transparent; border: 1px solid #d1d5db; color: #374151; }
+.btn-outline:hover { background: #f5f5f7; border-color: #9ca3af; }
 
-.btn-primary {
-    background-color: var(--primary-color);
-    color: white;
+/* Caller register banner */
+.caller-banner { background: linear-gradient(90deg, #fffbeb, #fef3c7); border-bottom: 1px solid #fde68a; padding: 10px 24px; display: flex; align-items: center; justify-content: center; gap: 16px; position: sticky; top: 64px; z-index: 99; }
+.caller-banner-text { font-size: 13px; color: #92400e; font-weight: 600; }
+.caller-banner-btn { padding: 6px 14px; background: #f59e0b; color: #fff; border-radius: 6px; font-size: 12px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+.caller-banner-btn:hover { background: #d97706; }
+
+/* Main */
+.main-content { max-width: 1360px; margin: 0 auto; padding: 28px 24px 48px; }
+
+/* Welcome */
+.welcome { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.welcome-left h2 { font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+.welcome-left p { font-size: 13px; color: #9ca3af; }
+.quick-actions { display: flex; gap: 8px; }
+.quick-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    color: #374151;
+    text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    transition: all 0.25s;
 }
+.quick-btn:hover { background: #fff; border-color: #d1d5db; box-shadow: 0 4px 12px rgba(0,0,0,0.06); transform: translateY(-1px); }
+.quick-btn .icon { font-size: 16px; }
 
-.btn-primary:hover:not(:disabled) {
-    background-color: var(--primary-hover);
+/* Bento Grid */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 16px; }
+.bento-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 24px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
 }
+.bento-card:hover { border-color: #d1d5db; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
 
-.btn-outline {
-    background-color: transparent;
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
+/* Card label */
+.card-label { font-size: 12px; color: #9ca3af; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+
+/* Success Rate - spans 5 cols */
+.success-rate-bento { grid-column: span 5; display: flex; flex-direction: column; }
+.sr-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+.sr-title { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+.sr-time { font-size: 11px; color: #9ca3af; }
+.sr-body { display: flex; align-items: center; gap: 32px; flex: 1; }
+.sr-gauge-wrap { position: relative; width: 160px; height: 160px; flex-shrink: 0; }
+.sr-gauge-bg { fill: none; stroke: #f0f0f0; stroke-width: 12; }
+.sr-gauge-fill { fill: none; stroke: url(#circleGrad); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1); }
+.sr-gauge-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+.sr-gauge-value { font-size: 32px; font-weight: 500; color: #1a1a1a; line-height: 1; }
+.sr-gauge-label { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+.sr-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; }
+.sr-stat {
+    background: #f9fafb;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px;
 }
-
-.btn-outline:hover:not(:disabled) {
-    background-color: var(--bg-color);
+.sr-stat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sr-stat-dot.green { background: #10b981; }
+.sr-stat-dot.red { background: #ef4444; }
+.sr-stat-dot.yellow { background: #f59e0b; }
+.sr-stat-dot.blue { background: #7a9e2e; }
+.sr-stat-dot.gray { background: #d1d5db; }
+.sr-stat-info { display: flex; flex-direction: column; }
+.sr-stat-num { font-size: 20px; font-weight: 500; color: #1a1a1a; line-height: 1.2; }
+.sr-stat-label { font-size: 11px; color: #9ca3af; }
+.sr-view-all {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 16px; padding: 10px;
+    background: #f9fafb; border: 1px solid #f0f0f0; border-radius: 10px;
+    color: #6b7280; font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
 }
+.sr-view-all:hover { background: #f0f0f0; color: #1a1a1a; }
 
-/* 반응형 */
+/* Balance - spans 4 cols */
+.balance-bento { grid-column: span 4; display: flex; flex-direction: column; }
+.balance-big { margin-bottom: 20px; }
+.balance-big-label { font-size: 12px; color: #9ca3af; margin-bottom: 6px; }
+.balance-big-row { display: flex; align-items: baseline; gap: 8px; }
+.balance-big-amount { font-size: 28px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.02em; }
+.balance-big-unit { font-size: 14px; color: #9ca3af; font-weight: 600; }
+.balance-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.balance-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px;
+    background: #f9fafb;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+}
+.balance-row-left { display: flex; align-items: center; gap: 10px; }
+.balance-row-badge {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: #fff;
+}
+.badge-point { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.badge-mileage { background: linear-gradient(135deg, #7a9e2e, #6d9230); }
+.balance-row-name { font-size: 13px; color: #6b7280; }
+.balance-row-value { font-size: 16px; font-weight: 500; color: #1a1a1a; }
+.charge-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; padding: 12px;
+    background: #7a9e2e; color: #fff;
+    border: none; border-radius: 12px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+    margin-top: auto;
+}
+.charge-btn:hover { background: #6d9230; transform: translateY(-1px); }
+
+/* Member Info - spans 3 cols */
+.member-bento { grid-column: span 3; display: flex; flex-direction: column; }
+.member-type-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px;
+    background: #f0f6e4;
+    border: 1px solid #dcedc8;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 600; color: #5c7c1f;
+    margin-bottom: 16px; width: fit-content;
+}
+.member-grade { font-size: 28px; font-weight: 500; color: #1a1a1a; margin-bottom: 4px; }
+.member-grade-sub { font-size: 13px; color: #9ca3af; margin-bottom: 20px; }
+.caller-info { background: #f9fafb; border: 1px solid #f0f0f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.caller-info-label { font-size: 11px; color: #9ca3af; margin-bottom: 4px; }
+.caller-info-value { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+.caller-info-value a { color: #7a9e2e; text-decoration: none; }
+.caller-info-value a:hover { text-decoration: underline; }
+.send-counts { display: flex; flex-wrap: wrap; gap: 6px; }
+.send-count-pill {
+    padding: 5px 10px;
+    background: #f9fafb;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    font-size: 11px; color: #6b7280;
+}
+.send-count-pill strong { color: #7a9e2e; font-weight: 500; }
+
+/* Usage Stats - spans 8 cols */
+.usage-bento { grid-column: span 8; }
+.usage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.usage-item {
+    border-radius: 16px;
+    padding: 22px 20px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: 120px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+.usage-item:hover { transform: translateY(-2px); }
+.usage-item.accent {
+    background: linear-gradient(135deg, #7a9e2e, #5c7c1f);
+    color: #fff;
+}
+.usage-item.light {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    color: #1a1a1a;
+}
+.usage-item.light:hover { border-color: #d1d5db; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+.usage-item-value { font-size: 28px; font-weight: 500; line-height: 1; margin-bottom: 6px; }
+.usage-item-label { font-size: 12px; opacity: 0.7; font-weight: 500; }
+.usage-item-arrow { position: absolute; top: 16px; right: 16px; font-size: 14px; opacity: 0.3; }
+
+/* Consultation - spans 4 cols */
+.consult-bento { grid-column: span 4; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #f9fafb, #f0f6e4) !important; }
+.consult-emoji { font-size: 56px; margin-bottom: 16px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.08)); }
+.consult-title { font-size: 18px; font-weight: 500; color: #1a1a1a; margin-bottom: 6px; }
+.consult-sub { font-size: 13px; color: #9ca3af; margin-bottom: 20px; }
+.consult-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 12px 24px;
+    background: #1a1a1a; color: #fff;
+    border: none; border-radius: 10px;
+    font-size: 13px; font-weight: 500;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s;
+}
+.consult-btn:hover { background: #374151; transform: translateY(-1px); }
+
+/* Banner - spans 7 cols */
+.banner-bento { grid-column: span 7; padding: 0 !important; overflow: hidden; position: relative; min-height: 180px; }
+.banner-carousel { width: 100%; height: 100%; position: relative; }
+.banner-slides { width: 100%; height: 100%; position: relative; }
+.banner-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s; }
+.banner-slide.active { opacity: 1; z-index: 1; }
+.banner-inner {
+    width: 100%; height: 100%;
+    padding: 32px 36px;
+    display: flex; align-items: center; gap: 24px;
+}
+.banner-guide-bg { background: linear-gradient(135deg, #f0f6e4, #dcedc8); }
+.banner-event-bg { background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+.banner-text { flex: 1; }
+.banner-text-sub { font-size: 13px; color: #6b7280; margin-bottom: 6px; }
+.banner-text-main { font-size: 22px; font-weight: 500; color: #1a1a1a; line-height: 1.35; margin-bottom: 12px; }
+.banner-text-link { font-size: 13px; color: #7a9e2e; font-weight: 600; text-decoration: none; }
+.banner-text-link:hover { text-decoration: underline; }
+.banner-illust { font-size: 64px; flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08)); }
+.banner-nav-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.8); border: 1px solid #e5e7eb;
+    border-radius: 50%; color: #6b7280;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; z-index: 10;
+    transition: all 0.2s;
+}
+.banner-nav-btn:hover { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); color: #1a1a1a; }
+.banner-nav-btn.prev { left: 12px; }
+.banner-nav-btn.next { right: 12px; }
+
+/* Notice - spans 5 cols */
+.notice-bento { grid-column: span 5; }
+.notice-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.notice-title { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+.notice-more { font-size: 12px; color: #9ca3af; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+.notice-more:hover { color: #7a9e2e; }
+.notice-list { list-style: none; }
+.notice-item { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+.notice-item:last-child { border-bottom: none; }
+.notice-link { display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: #6b7280; transition: color 0.2s; }
+.notice-link:hover { color: #1a1a1a; }
+.notice-link-title { font-size: 13px; font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 12px; }
+.notice-link-date { font-size: 11px; color: #d1d5db; flex-shrink: 0; }
+
+/* Message Analytics - spans 12 cols */
+.analytics-bento { grid-column: span 12; }
+.analytics-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.analytics-title { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+.analytics-time { font-size: 11px; color: #9ca3af; }
+.analytics-summary {
+    text-align: center;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 18px; font-weight: 500; color: #1a1a1a;
+}
+.analytics-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.analytics-item { background: #f9fafb; border: 1px solid #f0f0f0; border-radius: 14px; padding: 18px; }
+.analytics-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.analytics-item-name { font-size: 13px; color: #6b7280; font-weight: 500; }
+.analytics-item-pct { font-size: 13px; font-weight: 500; }
+.analytics-item-pct.active { color: #7a9e2e; }
+.analytics-item-pct.zero { color: #d1d5db; }
+.analytics-bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.analytics-bar-fill { height: 100%; background: linear-gradient(90deg, #7a9e2e, #9ec54a); border-radius: 3px; transition: width 0.8s ease; }
+.analytics-bar-fill.gray { background: #e5e7eb; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+.modal-overlay.active { display: flex; }
+.modal { background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; max-width: 560px; width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; }
+.modal-title { font-size: 18px; font-weight: 500; color: #1a1a1a; }
+.modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: #9ca3af; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: all 0.2s; }
+.modal-close:hover { background: #f5f5f7; color: #1a1a1a; }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid #f0f0f0; display: flex; justify-content: flex-end; gap: 10px; }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; margin-bottom: 6px; font-weight: 600; color: #6b7280; font-size: 13px; }
+.form-label.required::after { content: ' *'; color: #ef4444; }
+.form-input, .form-select, .form-textarea {
+    width: 100%; padding: 10px 14px;
+    font-size: 14px; color: #1a1a1a;
+    background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: #7a9e2e; box-shadow: 0 0 0 3px rgba(122,158,46,0.1); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-input::placeholder, .form-textarea::placeholder { color: #9ca3af; }
+.modal .btn-outline { background: #f9fafb; border: 1px solid #e5e7eb; color: #374151; }
+.modal .btn-outline:hover { background: #f0f0f0; }
+.modal .btn-primary { background: #7a9e2e; color: #fff; }
+.modal .btn-primary:hover { background: #6d9230; }
+
+/* Responsive */
 @media (max-width: 1200px) {
-    .dashboard-grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .dashboard-grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .bento { grid-template-columns: repeat(6, 1fr); }
+    .success-rate-bento { grid-column: span 6; }
+    .balance-bento { grid-column: span 3; }
+    .member-bento { grid-column: span 3; }
+    .usage-bento { grid-column: span 6; }
+    .consult-bento { grid-column: span 6; }
+    .banner-bento { grid-column: span 6; }
+    .notice-bento { grid-column: span 6; }
+    .analytics-bento { grid-column: span 6; }
+    .analytics-grid { grid-template-columns: repeat(3, 1fr); }
 }
-
 @media (max-width: 768px) {
-    .caller-register-banner {
-        padding: 10px 16px;
-        gap: 12px;
-    }
-    .caller-register-banner-text {
-        font-size: 13px;
-    }
-    .header-content {
-        flex-direction: column;
-        height: auto;
-        padding: 16px;
-    }
-
-    .main-nav {
-        flex-wrap: wrap;
-        margin: 16px 0;
-        width: 100%;
-    }
-
-    .nav-dropdown {
-        position: static;
-        margin-top: 4px;
-        width: 100%;
-        box-shadow: none;
-        border: none;
-        border-top: 1px solid var(--border-color);
-        border-radius: 0;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        display: none;
-    }
-
-    .nav-item.open .nav-dropdown {
-        display: block;
-    }
-
-    .header-actions {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .main-content {
-        padding: 16px;
-    }
-
-    .welcome-header {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
-
-    .quick-actions-header {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .dashboard-grid,
-    .dashboard-grid-3,
-    .dashboard-grid-4,
-    .dashboard-grid-7-3,
-    .dashboard-grid-3-7 {
-        grid-template-columns: 1fr;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .usage-stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .my-usage-stats-card {
-        padding: 20px;
-        border-radius: 16px;
-    }
-
-    .my-usage-stats-card .card-header {
-        flex-direction: column;
-        gap: 8px;
-        align-items: flex-start;
-    }
-
-    .usage-stat-card {
-        padding: 16px;
-        min-height: 90px;
-    }
-
-    .usage-stat-value {
-        font-size: 28px;
-    }
-
-    .usage-stat-label {
-        font-size: 12px;
-    }
-
-    .consultation-card {
-        min-height: auto;
-        padding: 24px 20px;
-    }
-
-    .consultation-illustration-circle {
-        width: 100px;
-        height: 100px;
-    }
-
-    .consultation-hand-paper {
-        font-size: 44px;
-    }
-
-    .consultation-speech-bubble {
-        font-size: 24px;
-    }
-
-    .message-stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .message-stat-card {
-        min-height: 60px;
-    }
-
-    .welcome-header {
-        padding: 20px;
-    }
-
-    .quick-action-link {
-        padding: 10px 16px;
-        font-size: 13px;
-    }
-
-    .success-rate-card {
-        flex-direction: column;
-        padding: 24px 20px;
-        gap: 24px;
-    }
-
-    .success-rate-card .card-header-info {
-        position: relative;
-        top: 0;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        gap: 8px;
-        align-items: center;
-        text-align: center;
-    }
-
-    .gauge-container {
-        margin-top: 0;
-    }
-
-    .stats-grid-container {
-        margin-top: 0;
-        width: 100%;
-    }
-
-    .gauge-wrapper {
-        width: 180px;
-        height: 110px;
-    }
-
-    .gauge-svg {
-        width: 180px;
-        height: 110px;
-    }
-
-    .gauge-value {
-        font-size: 36px;
-    }
-
-    .banner-carousel {
-        height: auto;
-        min-height: 200px;
-    }
-    
-    .banner-slides {
-        height: 100%;
-    }
-    
-    .insight-card {
-        flex-direction: column;
-        min-height: auto;
-        padding: 20px 50px;
-    }
-    
-    .banner-nav {
-        width: 28px;
-        height: 28px;
-        font-size: 18px;
-    }
-    
-    .banner-nav.prev {
-        left: 8px;
-    }
-    
-    .banner-nav.next {
-        right: 8px;
-    }
-    
-    .insight-illustration {
-        width: 100px;
-        height: 100px;
-    }
-    
-    .insight-money {
-        font-size: 70px;
-    }
-    
-    .insight-book {
-        font-size: 60px;
-    }
-    
-    .insight-bulb {
-        font-size: 40px;
-    }
-    
-    .insight-main-text {
-        font-size: 20px;
-    }
-    
-    .insight-subtitle {
-        font-size: 14px;
-    }
-    
-    .banner-nav {
-        display: none;
-    }
+    .main-content { padding: 16px; }
+    .bento { grid-template-columns: 1fr; gap: 12px; }
+    .success-rate-bento, .balance-bento, .member-bento,
+    .usage-bento, .consult-bento, .banner-bento,
+    .notice-bento, .analytics-bento { grid-column: span 1; }
+    .welcome { flex-direction: column; gap: 16px; text-align: center; }
+    .quick-actions { flex-wrap: wrap; justify-content: center; }
+    .sr-body { flex-direction: column; }
+    .usage-grid { grid-template-columns: repeat(2, 1fr); }
+    .analytics-grid { grid-template-columns: repeat(2, 1fr); }
+    .sr-stats { grid-template-columns: 1fr 1fr; }
+    .dashboard-summary-grid { grid-template-columns: 1fr; }
 }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <script>
-            document.write(createHeader());
-        </script>
+        <script>document.write(createHeader());</script>
 
-        <!-- 발신번호 등록 고정 띠배너 (스크롤해도 상단 노출) -->
-        <div class="caller-register-banner-wrap">
-            <div class="caller-register-banner">
-                <span class="caller-register-banner-text">발신번호 등록이 필요합니다.</span>
-                <a href="mypage-caller-number.html" class="btn">발신번호 등록하기</a>
-            </div>
+        <!-- Caller Register Banner -->
+        <div class="caller-banner">
+            <span class="caller-banner-text">⚠ 발신번호 등록이 필요합니다.</span>
+            <a href="mypage-caller-number.html" class="caller-banner-btn">등록하기</a>
         </div>
 
-        <!-- 메인 컨텐츠 -->
         <main class="main-content">
-            <!-- 환영 헤더 -->
-            <div class="welcome-header" id="welcomeHeader">
-                <div class="welcome-message" id="welcomeMessage">
-                    안녕하세요, 조준형님! 메시지 발송을 시작해 보세요
+            <!-- Welcome -->
+            <div class="welcome" id="welcomeHeader">
+                <div class="welcome-left">
+                    <h2 id="welcomeMessage">안녕하세요, 조준형님</h2>
+                    <p id="welcomeDate"></p>
                 </div>
-                <div class="quick-actions-header" id="quickActions">
-                    <a href="message-send-general.html" class="quick-action-link" id="quickSms">
-                        <span>📧</span>
-                        <span>문자</span>
-                        <span>↗</span>
-                    </a>
-                    <a href="kakao-send-alimtalk.html" class="quick-action-link" id="quickAlimtalk">
-                        <span>💬</span>
-                        <span>알림톡</span>
-                        <span>↗</span>
-                    </a>
-                    <a href="kakao-send-brandtalk.html" class="quick-action-link" id="quickBrandtalk">
-                        <span>🏷️</span>
-                        <span>브랜드 메시지</span>
-                        <span>↗</span>
-                    </a>
+                <div class="quick-actions" id="quickActions">
+                    <a href="message-send-general.html" class="quick-btn" id="quickSms"><span class="icon">✉️</span> 문자 발송</a>
+                    <a href="kakao-send-alimtalk.html" class="quick-btn" id="quickAlimtalk"><span class="icon">💬</span> 알림톡</a>
+                    <a href="kakao-send-brandtalk.html" class="quick-btn" id="quickBrandtalk"><span class="icon">📢</span> 브랜드 메시지</a>
+                    <a href="send-result.html" class="quick-btn"><span class="icon">📊</span> 발송 현황</a>
                 </div>
             </div>
 
-            <!-- 대시보드 요약: 회원유형·등급·잔액·발송가능건수 -->
-            <div class="dashboard-summary" id="dashboardSummary">
-                <div class="dashboard-summary-grid">
-                    <div class="dashboard-summary-item">
-                        <span class="dashboard-summary-label">회원유형</span>
-                        <span class="dashboard-summary-value" id="dashboardMemberType">개인회원</span>
+            <!-- Bento Row 1: Success Rate + Balance + Member Info -->
+            <div class="bento">
+                <!-- Success Rate -->
+                <div class="bento-card success-rate-bento" id="successRateCard">
+                    <div class="sr-top">
+                        <div class="sr-title">최근 30일 발송 성공률</div>
+                        <div class="sr-time" id="updateTime"></div>
                     </div>
-                    <div class="dashboard-summary-item">
-                        <span class="dashboard-summary-label">회원등급</span>
-                        <span class="dashboard-summary-value" id="dashboardMemberGrade">일반</span>
-                    </div>
-                    <div class="dashboard-summary-item">
-                        <span class="dashboard-summary-label">잔액</span>
-                        <div id="dashboardBalance">
-                            <div class="dashboard-summary-balance-line">
-                                <div class="dashboard-summary-balance-row"><a href="payment-charge.html" class="dashboard-summary-caller-count-link" id="dashboardPointsLink" title="충전하기"><span id="dashboardPoints">1,000,000</span></a><span class="unit">P</span></div>
-                                <div class="dashboard-summary-balance-row"><span id="dashboardMileage">92.6</span><span class="unit">M</span></div>
-                            </div>
-                            <div class="dashboard-summary-dedicated-account" id="dashboardCallerCountSection">
-                                <div class="dashboard-summary-dedicated-account-label">발신번호 등록 건수</div>
-                                <div class="dashboard-summary-dedicated-account-content">
-                                    <a href="mypage.html#caller" class="dashboard-summary-caller-count-link" id="dashboardCallerCountLink" title="발신번호 관리"><span id="dashboardCallerCount">3</span>건</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="dashboard-summary-item">
-                        <span class="dashboard-summary-label">발송 가능 건수</span>
-                        <div class="dashboard-summary-send-counts" id="dashboardSendCounts">
-                            <span class="dashboard-summary-send-badge">SMS 발송 시 <span id="sendCountSms">0</span></span>
-                            <span class="dashboard-summary-send-badge">LMS 발송 시 <span id="sendCountLms">0</span></span>
-                            <span class="dashboard-summary-send-badge">MMS 발송 시 <span id="sendCountMms">0</span></span>
-                            <span class="dashboard-summary-send-badge">알림톡 발송 시 <span id="sendCountAlimtalk">0</span></span>
-                            <span class="dashboard-summary-send-badge">브랜드메시지 발송 시 <span id="sendCountBrandtalk">0</span></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 최근 30일 발송 성공률 카드 -->
-            <div class="success-rate-card" id="successRateCard">
-                <div class="card-header-info">
-                    <span class="card-title-text">최근 30일 발송 성공률</span>
-                    <span class="update-time" id="updateTime">25-12-08 15:23:10 업데이트</span>
-                </div>
-                
-                <!-- 게이지 차트 -->
-                <div class="gauge-container">
-                    <div class="gauge-wrapper">
-                        <svg class="gauge-svg" viewBox="0 0 220 130">
-                            <defs>
-                                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" style="stop-color:#5cb3e8"/>
-                                    <stop offset="50%" style="stop-color:#4fa8e0"/>
-                                    <stop offset="100%" style="stop-color:#3d9cd8"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- 배경 호 -->
-                            <path class="gauge-bg" d="M 22 110 A 88 88 0 0 1 198 110"/>
-                            <!-- 성공률 호 -->
-                            <path class="gauge-fill" id="gaugeFill" d="M 22 110 A 88 88 0 0 1 198 110" stroke-dasharray="0 276" />
-                        </svg>
-                        <div class="gauge-text">
-                            <div class="gauge-label">성공률</div>
-                            <div class="gauge-value" id="successRateValue">100%</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 통계 그리드 -->
-                <div class="stats-grid-container">
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper total">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                                </svg>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">전체 발송</span>
-                                <span class="stat-number" id="totalSendCount">1</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper success">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                </svg>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">발송 성공</span>
-                                <span class="stat-number" id="successCount">1</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper failed">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
-                                </svg>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">발송 실패</span>
-                                <span class="stat-number" id="failedCount">0</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper pending">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-                                </svg>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">대기</span>
-                                <span class="stat-number" id="pendingCount">0</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper sending">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5l-4-4V4h8v3.5l-4 4z"/>
-                                </svg>
-                            </div>
-                            <div class="stat-info">
-                                <span class="stat-label">발송중</span>
-                                <span class="stat-number" id="sendingCount">0</span>
-                            </div>
-                        </div>
-                        <a href="send-result.html" class="view-list-btn" id="viewSendListBtn">
-                            발송 목록 보기
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    <div class="sr-body">
+                        <div class="sr-gauge-wrap">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <defs>
+                                    <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#7a9e2e"/>
+                                        <stop offset="100%" style="stop-color:#9ec54a"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="sr-gauge-bg" cx="80" cy="80" r="68"/>
+                                <circle class="sr-gauge-fill" id="gaugeCircle" cx="80" cy="80" r="68"
+                                    stroke-dasharray="427.26" stroke-dashoffset="427.26"
+                                    transform="rotate(-90 80 80)"/>
                             </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 나의 사용 통계 & 상담 -->
-            <div class="dashboard-grid-7-3">
-                <!-- 나의 사용 통계 -->
-                <div class="my-usage-stats-card" id="myUsageStatsCard">
-                    <div class="card-header">
-                        <h3 class="card-title">나의 사용 통계</h3>
-                        <div class="card-update-time" id="usageUpdateTime">25-12-08 15:42:39 업데이트</div>
-                    </div>
-                    <div class="usage-stats-grid">
-                        <div class="usage-stat-card clickable" onclick="window.location.href='send-result.html'">
-                            <div class="usage-stat-value">1</div>
-                            <div class="usage-stat-label">누적 발송 요청 성공 수</div>
-                        </div>
-                        <div class="usage-stat-card white clickable" onclick="window.location.href='message-send-general.html'">
-                            <div class="usage-stat-value" style="color: #1e293b;">0</div>
-                            <div class="usage-stat-label" style="color: #64748b;">단문(SMS) 발송 가능 메시지 수</div>
-                        </div>
-                        <div class="usage-stat-card white no-arrow">
-                            <div class="usage-stat-value" style="color: #1e293b;">연 1 회</div>
-                            <div class="usage-stat-label" style="color: #64748b;">발송 주기</div>
-                        </div>
-                        <div class="usage-stat-card white clickable" onclick="window.location.href='addressbook.html'">
-                            <div class="usage-stat-value" style="color: #1e293b;">0</div>
-                            <div class="usage-stat-label" style="color: #64748b;">관리중인 고객 수</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 상담 카드 -->
-                <div class="consultation-card" id="consultationCard">
-                    <div class="consultation-title-section">
-                        <div class="consultation-title-line1">더 할인 받으려면?</div>
-                        <div class="consultation-title-line2">대량 발송 상담 받아보세요</div>
-                    </div>
-                    <div class="consultation-illustration">
-                        <div class="consultation-illustration-circle">
-                            <div class="consultation-illustration-content">
-                                <div class="consultation-hand-paper">✍️</div>
-                                <div class="consultation-speech-bubble">💬</div>
+                            <div class="sr-gauge-text">
+                                <div class="sr-gauge-value" id="successRateValue">0%</div>
+                                <div class="sr-gauge-label">성공률</div>
                             </div>
                         </div>
-                    </div>
-                    <a href="#" class="consultation-btn" id="consultationBtn" onclick="openModal('consultationModal'); return false;">상담 신청서 작성하기</a>
-                </div>
-            </div>
-
-            <!-- 마케팅 인사이트 & 공지사항 -->
-            <div class="dashboard-grid" style="align-items: stretch;">
-                <!-- 마케팅 인사이트 롤링 배너 -->
-                <div class="banner-carousel" id="bannerCarousel">
-                    <div class="banner-slides">
-                        <!-- 배너 1: 사용자 가이드 -->
-                        <div class="banner-slide active">
-                            <div class="insight-card banner-guide">
-                                <div class="insight-content">
-                                    <div class="insight-subtitle">사용법이 더 궁금하다면?</div>
-                                    <div class="insight-main-text">지금 사용자 가이드를 확인해보세요</div>
-                                    <a href="#" class="insight-link">가이드 바로가기 ></a>
+                        <div class="sr-stats">
+                            <div class="sr-stat">
+                                <span class="sr-stat-dot blue"></span>
+                                <div class="sr-stat-info">
+                                    <span class="sr-stat-num" id="totalSendCount">1</span>
+                                    <span class="sr-stat-label">전체 발송</span>
                                 </div>
-                                <div class="insight-illustration">
-                                    <div class="insight-book">📖</div>
-                                    <div class="insight-bulb">💡</div>
+                            </div>
+                            <div class="sr-stat">
+                                <span class="sr-stat-dot green"></span>
+                                <div class="sr-stat-info">
+                                    <span class="sr-stat-num" id="successCount">1</span>
+                                    <span class="sr-stat-label">성공</span>
+                                </div>
+                            </div>
+                            <div class="sr-stat">
+                                <span class="sr-stat-dot red"></span>
+                                <div class="sr-stat-info">
+                                    <span class="sr-stat-num" id="failedCount">0</span>
+                                    <span class="sr-stat-label">실패</span>
+                                </div>
+                            </div>
+                            <div class="sr-stat">
+                                <span class="sr-stat-dot yellow"></span>
+                                <div class="sr-stat-info">
+                                    <span class="sr-stat-num" id="pendingCount">0</span>
+                                    <span class="sr-stat-label">대기 / 발송중</span>
                                 </div>
                             </div>
                         </div>
-                        <!-- 배너 2: 이벤트 -->
-                        <div class="banner-slide">
-                            <div class="insight-card banner-event">
-                                <div class="insight-content">
-                                    <div class="insight-main-text">발송만 해도 무조건</div>
-                                    <div class="insight-subtitle">
-                                        <span class="insight-gift-icon">🎁</span>
-                                        포인트 최대 50만원 증정
+                    </div>
+                    <a href="send-result.html" class="sr-view-all" id="viewSendListBtn">발송 목록 보기 →</a>
+                </div>
+
+                <!-- Balance -->
+                <div class="bento-card balance-bento" id="pointsCard">
+                    <div class="card-label">잔액</div>
+                    <div class="balance-big">
+                        <div class="balance-big-label">총 보유 잔액</div>
+                        <div class="balance-big-row">
+                            <span class="balance-big-amount" id="dashboardPoints">1,000,000</span>
+                            <span class="balance-big-unit">P</span>
+                        </div>
+                    </div>
+                    <div class="balance-items">
+                        <div class="balance-row">
+                            <div class="balance-row-left">
+                                <div class="balance-row-badge badge-point">P</div>
+                                <span class="balance-row-name">포인트</span>
+                            </div>
+                            <span class="balance-row-value">1,000,000</span>
+                        </div>
+                        <div class="balance-row">
+                            <div class="balance-row-left">
+                                <div class="balance-row-badge badge-mileage">M</div>
+                                <span class="balance-row-name">마일리지</span>
+                            </div>
+                            <span class="balance-row-value" id="dashboardMileage">92.6</span>
+                        </div>
+                    </div>
+                    <a href="payment-charge.html" class="charge-btn" id="chargeBtn">충전하기</a>
+                </div>
+
+                <!-- Member Info -->
+                <div class="bento-card member-bento" id="dashboardSummary">
+                    <div class="card-label">회원 정보</div>
+                    <div class="member-type-badge" id="dashboardMemberType">👤 개인회원</div>
+                    <div class="member-grade" id="dashboardMemberGrade">일반</div>
+                    <div class="member-grade-sub">회원 등급</div>
+                    <div class="caller-info" id="dashboardCallerCountSection">
+                        <div class="caller-info-label">발신번호 등록</div>
+                        <div class="caller-info-value"><a href="mypage.html#caller" id="dashboardCallerCountLink"><span id="dashboardCallerCount">3</span>건 등록됨</a></div>
+                    </div>
+                    <div class="send-counts" id="dashboardSendCounts">
+                        <span class="send-count-pill">SMS <strong id="sendCountSms">0</strong></span>
+                        <span class="send-count-pill">LMS <strong id="sendCountLms">0</strong></span>
+                        <span class="send-count-pill">MMS <strong id="sendCountMms">0</strong></span>
+                        <span class="send-count-pill">알림톡 <strong id="sendCountAlimtalk">0</strong></span>
+                        <span class="send-count-pill">브랜드 <strong id="sendCountBrandtalk">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Usage Stats -->
+                <div class="bento-card usage-bento" id="myUsageStatsCard">
+                    <div class="card-label">나의 사용 통계 <span style="float:right;font-size:11px;color:#444;" id="usageUpdateTime"></span></div>
+                    <div class="usage-grid">
+                        <div class="usage-item accent" onclick="window.location.href='send-result.html'">
+                            <span class="usage-item-arrow">↗</span>
+                            <div class="usage-item-value">1</div>
+                            <div class="usage-item-label">누적 발송 성공</div>
+                        </div>
+                        <div class="usage-item light" onclick="window.location.href='message-send-general.html'">
+                            <span class="usage-item-arrow">↗</span>
+                            <div class="usage-item-value">0</div>
+                            <div class="usage-item-label">SMS 발송 가능</div>
+                        </div>
+                        <div class="usage-item light">
+                            <div class="usage-item-value">연 1회</div>
+                            <div class="usage-item-label">발송 주기</div>
+                        </div>
+                        <div class="usage-item light" onclick="window.location.href='addressbook.html'">
+                            <span class="usage-item-arrow">↗</span>
+                            <div class="usage-item-value">0</div>
+                            <div class="usage-item-label">관리중인 고객</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultation -->
+                <div class="bento-card consult-bento" id="consultationCard">
+                    <div class="consult-emoji">💬</div>
+                    <div class="consult-title">대량 발송 상담</div>
+                    <div class="consult-sub">기업 맞춤 할인 견적을 받아보세요</div>
+                    <a href="#" class="consult-btn" id="consultationBtn" onclick="openModal('consultationModal'); return false;">상담 신청하기</a>
+                </div>
+
+                <!-- Banner -->
+                <div class="bento-card banner-bento" id="bannerCarousel">
+                    <div class="banner-carousel">
+                        <div class="banner-slides">
+                            <div class="banner-slide active">
+                                <div class="banner-inner banner-guide-bg">
+                                    <div class="banner-text">
+                                        <div class="banner-text-sub">사용법이 궁금하다면?</div>
+                                        <div class="banner-text-main">지금 사용자 가이드를<br>확인해보세요</div>
+                                        <a href="#" class="banner-text-link">가이드 바로가기 →</a>
                                     </div>
-                                    <a href="#" class="insight-link">이벤트 자세히 보기 ></a>
+                                    <div class="banner-illust">📖</div>
                                 </div>
-                                <div class="insight-illustration">
-                                    <div class="insight-money">💰</div>
-                                    <div class="insight-stars">
-                                        <span class="star">✨</span>
-                                        <span class="star">⭐</span>
-                                        <span class="star">✨</span>
+                            </div>
+                            <div class="banner-slide">
+                                <div class="banner-inner banner-event-bg">
+                                    <div class="banner-text">
+                                        <div class="banner-text-sub">🎁 이벤트</div>
+                                        <div class="banner-text-main">발송만 해도<br>포인트 최대 50만원!</div>
+                                        <a href="#" class="banner-text-link">자세히 보기 →</a>
                                     </div>
+                                    <div class="banner-illust">💰</div>
                                 </div>
                             </div>
                         </div>
+                        <button class="banner-nav-btn prev" onclick="changeBanner(-1)">‹</button>
+                        <button class="banner-nav-btn next" onclick="changeBanner(1)">›</button>
                     </div>
-                    <!-- 네비게이션 버튼 -->
-                    <button class="banner-nav prev" onclick="changeBanner(-1)">‹</button>
-                    <button class="banner-nav next" onclick="changeBanner(1)">›</button>
                 </div>
 
-                <!-- 공지사항 카드 -->
-                <div class="notice-card" id="noticeCard">
-                    <div class="card-header">
-                        <h3 class="card-title">공지사항</h3>
-                        <a href="support-notice.html" class="more-link" id="noticeMoreLink">더보기 ></a>
+                <!-- Notice -->
+                <div class="bento-card notice-bento" id="noticeCard">
+                    <div class="notice-header">
+                        <div class="notice-title">공지사항</div>
+                        <a href="support-notice.html" class="notice-more" id="noticeMoreLink">더보기 →</a>
                     </div>
                     <ul class="notice-list">
-                        <li class="notice-item">
-                            <a href="#" class="notice-link">
-                                <span class="notice-title">2025년 신년 이벤트 안내</span>
-                                <span class="notice-date">2025-01-15</span>
-                            </a>
-                        </li>
-                        <li class="notice-item">
-                            <a href="#" class="notice-link">
-                                <span class="notice-title">시스템 점검 안내 (1월 20일)</span>
-                                <span class="notice-date">2025-01-10</span>
-                            </a>
-                        </li>
-                        <li class="notice-item">
-                            <a href="#" class="notice-link">
-                                <span class="notice-title">새로운 기능 업데이트 안내</span>
-                                <span class="notice-date">2025-01-05</span>
-                            </a>
-                        </li>
+                        <li class="notice-item"><a href="#" class="notice-link"><span class="notice-link-title">2025년 신년 이벤트 안내</span><span class="notice-link-date">2025-01-15</span></a></li>
+                        <li class="notice-item"><a href="#" class="notice-link"><span class="notice-link-title">시스템 점검 안내 (1월 20일)</span><span class="notice-link-date">2025-01-10</span></a></li>
+                        <li class="notice-item"><a href="#" class="notice-link"><span class="notice-link-title">새로운 기능 업데이트 안내</span><span class="notice-link-date">2025-01-05</span></a></li>
+                        <li class="notice-item"><a href="#" class="notice-link"><span class="notice-link-title">브랜드 메시지 서비스 오픈 안내</span><span class="notice-link-date">2024-12-28</span></a></li>
                     </ul>
                 </div>
-            </div>
 
-            <!-- 포인트 & 최근 메시지 -->
-            <div class="dashboard-grid-3-7">
-                <!-- 잔여 포인트 -->
-                <div class="points-card" id="pointsCard">
-                    <div class="balance-header">
-                        <div class="balance-title">잔액</div>
+                <!-- Message Analytics -->
+                <div class="bento-card analytics-bento" id="messageStatsCard">
+                    <div class="analytics-header">
+                        <div class="analytics-title">최근 30일 메시지 분석</div>
+                        <div class="analytics-time">25-12-08 09:37:47 업데이트</div>
                     </div>
-                    <div class="balance-content">
-                        <div class="balance-item">
-                            <div class="balance-item-label">
-                                <span>포인트</span>
+                    <div class="analytics-summary">총 1건 · 0P 소진</div>
+                    <div class="analytics-grid">
+                        <div class="analytics-item">
+                            <div class="analytics-item-header">
+                                <span class="analytics-item-name">SMS (단문)</span>
+                                <span class="analytics-item-pct active">100%</span>
                             </div>
-                            <div class="balance-item-value">
-                                <div class="balance-badge balance-badge-point">
-                                    <span class="balance-badge-letter">P</span>
-                                </div>
-                                <span class="balance-amount">1,000,000</span>
-                            </div>
+                            <div class="analytics-bar"><div class="analytics-bar-fill" style="width:100%;"></div></div>
                         </div>
-                        <div class="balance-item">
-                            <div class="balance-item-label">
-                                <span>마일리지</span>
+                        <div class="analytics-item">
+                            <div class="analytics-item-header">
+                                <span class="analytics-item-name">LMS (장문)</span>
+                                <span class="analytics-item-pct zero">0%</span>
                             </div>
-                            <div class="balance-item-value">
-                                <div class="balance-badge balance-badge-credit">
-                                    <span class="balance-badge-letter">M</span>
-                                </div>
-                                <span class="balance-amount">92.6</span>
-                            </div>
+                            <div class="analytics-bar"><div class="analytics-bar-fill gray" style="width:0%;"></div></div>
                         </div>
-                    </div>
-                    <a href="payment-charge.html" class="points-btn-large" id="chargeBtn">충전하기</a>
-                </div>
-
-                <!-- 최근 30일 발송한 메시지 -->
-                <div class="message-stats-card" id="messageStatsCard">
-                    <div class="card-header">
-                        <h3 class="card-title">최근 30일 발송한 메시지</h3>
-                        <div class="card-update-time">25-12-08 09:37:47 업데이트</div>
-                    </div>
-                    <div class="message-stats-summary">
-                        1건 0P
-                    </div>
-                    <div class="message-stats-grid">
-                        <div class="message-stat-card">
-                            <div class="message-stat-card-header">
-                                <span class="message-stat-label">SMS (단문)</span>
-                                <span class="message-stat-value">100%</span>
+                        <div class="analytics-item">
+                            <div class="analytics-item-header">
+                                <span class="analytics-item-name">MMS (이미지)</span>
+                                <span class="analytics-item-pct zero">0%</span>
                             </div>
-                            <div class="message-stat-bar-container">
-                                <div class="message-stat-bar" style="width: 100%;"></div>
-                            </div>
+                            <div class="analytics-bar"><div class="analytics-bar-fill gray" style="width:0%;"></div></div>
                         </div>
-                        <div class="message-stat-card">
-                            <div class="message-stat-card-header">
-                                <span class="message-stat-label">LMS (장문)</span>
-                                <span class="message-stat-value zero">0%</span>
+                        <div class="analytics-item">
+                            <div class="analytics-item-header">
+                                <span class="analytics-item-name">알림톡</span>
+                                <span class="analytics-item-pct zero">0%</span>
                             </div>
-                            <div class="message-stat-bar-container">
-                                <div class="message-stat-bar gray" style="width: 0%;"></div>
-                            </div>
+                            <div class="analytics-bar"><div class="analytics-bar-fill gray" style="width:0%;"></div></div>
                         </div>
-                        <div class="message-stat-card">
-                            <div class="message-stat-card-header">
-                                <span class="message-stat-label">MMS (이미지)</span>
-                                <span class="message-stat-value zero">0%</span>
+                        <div class="analytics-item">
+                            <div class="analytics-item-header">
+                                <span class="analytics-item-name">브랜드 메시지</span>
+                                <span class="analytics-item-pct zero">0%</span>
                             </div>
-                            <div class="message-stat-bar-container">
-                                <div class="message-stat-bar gray" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                        <div class="message-stat-card">
-                            <div class="message-stat-card-header">
-                                <span class="message-stat-label">알림톡</span>
-                                <span class="message-stat-value zero">0%</span>
-                            </div>
-                            <div class="message-stat-bar-container">
-                                <div class="message-stat-bar gray" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                        <div class="message-stat-card">
-                            <div class="message-stat-card-header">
-                                <span class="message-stat-label">브랜드 메시지</span>
-                                <span class="message-stat-value zero">0%</span>
-                            </div>
-                            <div class="message-stat-bar-container">
-                                <div class="message-stat-bar gray" style="width: 0%;"></div>
-                            </div>
+                            <div class="analytics-bar"><div class="analytics-bar-fill gray" style="width:0%;"></div></div>
                         </div>
                     </div>
                 </div>
@@ -2396,302 +725,129 @@ body {
     </div>
 
     <script>
-        // 메인 페이지에서 모든 메뉴 접근 가능하도록 checkLoginAndNavigate 함수 오버라이드
-        function checkLoginAndNavigate(url, event) {
-            if (event) {
-                event.preventDefault();
-            }
-            // 메인 페이지에서는 로그인 체크 없이 바로 이동
-            window.location.href = url;
-            return false;
-        }
+        function checkLoginAndNavigate(url, event) { if (event) event.preventDefault(); window.location.href = url; return false; }
 
-        // 배너 롤링 기능
+        // Date
+        const now = new Date();
+        const days = ['일','월','화','수','목','금','토'];
+        document.getElementById('welcomeDate').textContent =
+            `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+
+        // Banner
         let currentBanner = 0;
         const banners = document.querySelectorAll('.banner-slide');
         const totalBanners = banners.length;
-
-        function changeBanner(direction) {
+        function changeBanner(dir) {
             banners[currentBanner].classList.remove('active');
-            currentBanner += direction;
-            
-            if (currentBanner >= totalBanners) {
-                currentBanner = 0;
-            } else if (currentBanner < 0) {
-                currentBanner = totalBanners - 1;
-            }
-            
+            currentBanner = (currentBanner + dir + totalBanners) % totalBanners;
             banners[currentBanner].classList.add('active');
         }
-
-        // 자동 롤링 (5초마다)
-        let autoRotateInterval;
-        function startAutoRotate() {
-            autoRotateInterval = setInterval(() => {
-                changeBanner(1);
-            }, 5000);
+        let autoRotate = setInterval(() => changeBanner(1), 5000);
+        const carouselEl = document.querySelector('.banner-carousel');
+        if (carouselEl) {
+            carouselEl.addEventListener('mouseenter', () => clearInterval(autoRotate));
+            carouselEl.addEventListener('mouseleave', () => { autoRotate = setInterval(() => changeBanner(1), 5000); });
         }
 
-        function stopAutoRotate() {
-            if (autoRotateInterval) {
-                clearInterval(autoRotateInterval);
+        // Circular gauge animation
+        function animateGauge(pct) {
+            const circle = document.getElementById('gaugeCircle');
+            const valueEl = document.getElementById('successRateValue');
+            if (!circle || !valueEl) return;
+            const circumference = 2 * Math.PI * 68; // ~427.26
+            const offset = circumference - (pct / 100) * circumference;
+            setTimeout(() => { circle.style.strokeDashoffset = offset; }, 200);
+            let cur = 0;
+            const dur = 1200;
+            const start = performance.now();
+            function tick(t) {
+                const p = Math.min((t - start) / dur, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                cur = Math.round(ease * pct);
+                valueEl.textContent = cur + '%';
+                if (p < 1) requestAnimationFrame(tick);
             }
+            requestAnimationFrame(tick);
         }
 
-        // 최근 30일 발송 성공률 게이지 애니메이션
-        function animateGauge(percentage) {
-            const gaugeFill = document.getElementById('gaugeFill');
-            const successRateValue = document.getElementById('successRateValue');
-            
-            if (!gaugeFill || !successRateValue) return;
-            
-            // 호의 전체 길이 (약 276px)
-            const totalLength = 276;
-            const fillLength = (percentage / 100) * totalLength;
-            
-            // 애니메이션 적용
-            setTimeout(() => {
-                gaugeFill.style.strokeDasharray = `${fillLength} ${totalLength}`;
-            }, 100);
-            
-            // 숫자 카운트 애니메이션
-            let currentValue = 0;
-            const duration = 1000;
-            const startTime = performance.now();
-            
-            function updateValue(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                
-                // easeOutCubic
-                const easeProgress = 1 - Math.pow(1 - progress, 3);
-                currentValue = Math.round(easeProgress * percentage);
-                
-                successRateValue.textContent = currentValue + '%';
-                
-                if (progress < 1) {
-                    requestAnimationFrame(updateValue);
-                }
-            }
-            
-            requestAnimationFrame(updateValue);
-        }
-
-        // 업데이트 시간 설정
         function setUpdateTime() {
-            const now = new Date();
-            const year = String(now.getFullYear()).slice(2);
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            
-            const timeText = `${year}-${month}-${day} ${hours}:${minutes}:${seconds} 업데이트`;
-            
-            // 발송 성공률 업데이트 시간
-            const updateTimeEl = document.getElementById('updateTime');
-            if (updateTimeEl) {
-                updateTimeEl.textContent = timeText;
-            }
-            
-            // 나의 사용 통계 업데이트 시간
-            const usageUpdateTimeEl = document.getElementById('usageUpdateTime');
-            if (usageUpdateTimeEl) {
-                usageUpdateTimeEl.textContent = timeText;
-            }
+            const n = new Date();
+            const t = `${String(n.getFullYear()).slice(2)}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')} ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')} 업데이트`;
+            const e1 = document.getElementById('updateTime');
+            const e2 = document.getElementById('usageUpdateTime');
+            if (e1) e1.textContent = t;
+            if (e2) e2.textContent = t;
         }
 
-        // 로고 클릭 시 메인 페이지로 이동
         document.addEventListener('DOMContentLoaded', function() {
             const logo = document.querySelector('.logo a');
-            if (logo) {
-                logo.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    window.location.href = 'main.html';
-                });
+            if (logo) logo.addEventListener('click', function(e) { e.preventDefault(); window.location.href = 'main.html'; });
+            var mte = document.getElementById('dashboardMemberType');
+            if (mte) {
+                var mt = (typeof localStorage !== 'undefined' && localStorage.getItem('memberType')) || 'personal';
+                mte.textContent = '👤 ' + ({ personal: '개인회원', business: '기업회원', election: '선거회원' }[mt] || '개인회원');
             }
-
-            // 대시보드 요약: 회원유형 (localStorage와 동기화, 내정보수정 테스트 버튼과 동일)
-            var memberTypeEl = document.getElementById('dashboardMemberType');
-            if (memberTypeEl) {
-                var memberType = (typeof localStorage !== 'undefined' && localStorage.getItem('memberType')) || 'personal';
-                var typeText = { personal: '개인회원', business: '기업회원', election: '선거회원' }[memberType] || '개인회원';
-                memberTypeEl.textContent = typeText;
-            }
-
-            // 드롭다운 메뉴 초기화
-            if (typeof initDropdownMenus === 'function') {
-                initDropdownMenus();
-            }
-
-            // 배너 자동 롤링 시작
-            if (banners.length > 1) {
-                startAutoRotate();
-                
-                // 배너 영역에 마우스 오버 시 자동 롤링 정지
-                const carousel = document.querySelector('.banner-carousel');
-                if (carousel) {
-                    carousel.addEventListener('mouseenter', stopAutoRotate);
-                    carousel.addEventListener('mouseleave', startAutoRotate);
-                }
-            }
-
-            // 게이지 애니메이션 실행
-            animateGauge(100); // 100% 성공률
+            if (typeof initDropdownMenus === 'function') initDropdownMenus();
+            animateGauge(100);
             setUpdateTime();
         });
 
-        // 모달 열기/닫기 함수
-        function openModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (modal) {
-                modal.style.display = 'flex';
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-        }
-
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (modal) {
-                modal.classList.remove('active');
-                modal.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        }
-
-        // ESC 키로 모달 닫기
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' || e.keyCode === 27) {
-                const activeModal = document.querySelector('.modal-overlay.active');
-                if (activeModal) {
-                    const modalId = activeModal.id;
-                    if (modalId && typeof closeModal === 'function') {
-                        closeModal(modalId);
-                    } else {
-                        activeModal.classList.remove('active');
-                        activeModal.style.display = 'none';
-                        document.body.style.overflow = '';
-                    }
-                }
-            }
-        });
-
-        // 상담 신청서 제출
+        function openModal(id) { const m = document.getElementById(id); if (m) { m.style.display = 'flex'; m.classList.add('active'); document.body.style.overflow = 'hidden'; } }
+        function closeModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('active'); m.style.display = 'none'; document.body.style.overflow = ''; } }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { const m = document.querySelector('.modal-overlay.active'); if (m) closeModal(m.id); } });
         function submitConsultation() {
-            const form = document.getElementById('consultationForm');
-            if (form && form.checkValidity()) {
-                showToast('상담 신청이 완료되었습니다. 담당자가 연락드리겠습니다.', 'success');
-                closeModal('consultationModal');
-                form.reset();
-            } else {
-                form.reportValidity();
-            }
+            const f = document.getElementById('consultationForm');
+            if (f && f.checkValidity()) { showToast('상담 신청이 완료되었습니다.'); closeModal('consultationModal'); f.reset(); }
+            else if (f) f.reportValidity();
         }
-
-        // Toast 메시지 표시 함수
-        function showToast(message, type = 'info') {
-            const toast = document.createElement('div');
-            toast.className = `toast toast-${type}`;
-            toast.textContent = message;
-            toast.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                padding: 16px 24px;
-                background-color: var(--surface-color);
-                border: 1px solid var(--border-color);
-                border-radius: var(--radius-md);
-                box-shadow: var(--shadow-lg);
-                z-index: 2000;
-                animation: slideIn 0.3s ease;
-            `;
-            document.body.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.animation = 'slideOut 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+        function showToast(msg) {
+            const t = document.createElement('div');
+            t.textContent = msg;
+            t.style.cssText = 'position:fixed;top:20px;right:20px;padding:14px 24px;background:#1a1a1a;color:#fff;border:1px solid #374151;border-radius:12px;font-size:14px;font-weight:600;z-index:2000;box-shadow:0 8px 24px rgba(0,0,0,0.12);animation:toastIn .3s ease;';
+            document.body.appendChild(t);
+            setTimeout(() => { t.style.animation = 'toastOut .3s ease'; setTimeout(() => t.remove(), 300); }, 3000);
         }
-
-        // CSS 애니메이션 추가
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideIn {
-                from {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-                to {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-            }
-            @keyframes slideOut {
-                from {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-                to {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(style);
+        const _s = document.createElement('style');
+        _s.textContent = '@keyframes toastIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes toastOut{from{opacity:1}to{transform:translateY(-20px);opacity:0}}';
+        document.head.appendChild(_s);
     </script>
-    <!-- 상담 신청서 작성 모달 -->
+
+    <!-- Consultation Modal -->
     <div class="modal-overlay" id="consultationModal">
         <div class="modal">
             <div class="modal-header">
-                <h3 class="modal-title">상담 신청서 작성</h3>
+                <h3 class="modal-title">상담 신청서</h3>
                 <button class="modal-close" onclick="closeModal('consultationModal')">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="consultationForm">
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group">
                         <label class="form-label required">회사명</label>
                         <input type="text" class="form-input" id="companyName" required placeholder="회사명을 입력하세요">
                     </div>
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group">
                         <label class="form-label required">담당자명</label>
                         <input type="text" class="form-input" id="contactName" required placeholder="담당자명을 입력하세요">
                     </div>
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group">
                         <label class="form-label required">연락처</label>
                         <input type="tel" class="form-input" id="contactPhone" required placeholder="010-1234-5678">
                     </div>
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group">
                         <label class="form-label required">이메일</label>
                         <input type="email" class="form-input" id="contactEmail" required placeholder="example@company.com">
                     </div>
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group">
                         <label class="form-label">메시지 유형</label>
-                        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background-color: var(--bg-color); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" name="messageType" value="general" style="width: 18px; height: 18px; cursor: pointer;">
-                                <span>일반문자</span>
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" name="messageType" value="ad" style="width: 18px; height: 18px; cursor: pointer;">
-                                <span>광고문자</span>
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" name="messageType" value="election" style="width: 18px; height: 18px; cursor: pointer;">
-                                <span>선거문자</span>
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" name="messageType" value="alimtalk" style="width: 18px; height: 18px; cursor: pointer;">
-                                <span>알림톡</span>
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="checkbox" name="messageType" value="brandtalk" style="width: 18px; height: 18px; cursor: pointer;">
-                                <span>브랜드 메시지</span>
-                            </label>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                            <label style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer;font-size:13px;color:#374151;"><input type="checkbox" name="messageType" value="general"> 일반문자</label>
+                            <label style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer;font-size:13px;color:#374151;"><input type="checkbox" name="messageType" value="ad"> 광고문자</label>
+                            <label style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer;font-size:13px;color:#374151;"><input type="checkbox" name="messageType" value="election"> 선거문자</label>
+                            <label style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer;font-size:13px;color:#374151;"><input type="checkbox" name="messageType" value="alimtalk"> 알림톡</label>
+                            <label style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer;font-size:13px;color:#374151;"><input type="checkbox" name="messageType" value="brandtalk"> 브랜드 메시지</label>
                         </div>
                     </div>
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group">
                         <label class="form-label">예상 발송량</label>
                         <select class="form-select" id="expectedVolume">
                             <option value="">선택하세요</option>
@@ -2701,9 +857,9 @@ body {
                             <option value="over-100k">월 10만건 이상</option>
                         </select>
                     </div>
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group">
                         <label class="form-label">상담 내용</label>
-                        <textarea class="form-textarea" id="consultationContent" rows="5" placeholder="상담하고 싶은 내용을 입력하세요"></textarea>
+                        <textarea class="form-textarea" id="consultationContent" rows="4" placeholder="궁금한 내용을 입력하세요"></textarea>
                     </div>
                 </form>
             </div>
@@ -2720,430 +876,26 @@ body {
         document.write(createFooter());
     </script>
 
-    <!-- 화면설계 오버레이 -->
+    <!-- 화면설계서 오버레이 -->
     <script src="js/spec-overlay.js"></script>
     <script>
-        const specData = [
-            // ===== GNB (Global Navigation Bar) 영역 =====
-            // 1. 헤더 영역
-            {
-                selector: '.header',
-                title: 'GNB 헤더',
-                position: { top: '10px', left: '10px' },
-                function: '서비스 전역 네비게이션 제공',
-                behavior: [
-                    '로고 클릭 시 index.html로 이동',
-                    '스크롤 시 상단 고정 (sticky)',
-                    '반응형: 모바일에서 햄버거 메뉴로 전환'
-                ]
-            },
-            // 2. GNB 대메뉴
-            {
-                selector: '.main-nav',
-                title: 'GNB 대메뉴',
-                position: { top: '10px', left: '10px' },
-                function: '주요 서비스 카테고리 접근',
-                behavior: [
-                    '【대메뉴 5개 구성】',
-                    '① 문자발송: 일반문자 발송, 광고문자 발송, 일반문자 템플릿, 광고문자 템플릿',
-                    '② 선거문자: 선거문자 발송, 선거문자 템플릿',
-                    '③ 카카오톡: 알림톡 발송, 브랜드 메시지 발송, 카카오톡 발신 프로필, 알림톡 템플릿, 브랜드 메시지 템플릿',
-                    '④ 주소록: 주소록 관리, 수신거부관리',
-                    '⑤ 발송현황: 발송결과, 예약내역',
-                    '【인터랙션】',
-                    '• 마우스 호버 시 드롭다운 메뉴 표시',
-                    '• 드롭다운 메뉴 항목 클릭 시 해당 페이지로 이동',
-                    '• 활성 메뉴 강조 표시 (파란색 배경)'
-                ]
-            },
-            // 3. 잔액 표시 영역
-            {
-                selector: '.balance-tooltip-wrapper',
-                title: '잔액 표시 영역',
-                position: { top: '10px', right: '10px' },
-                function: '현재 보유 포인트 잔액 표시 및 상세 정보 툴팁',
-                behavior: [
-                    '【잔액 표시】',
-                    '• "잔액 1,000,000 P" 형태로 표시',
-                    '• 단위는 P (포인트)',
-                    '【마우스 호버 시 툴팁 표시】',
-                    '• 포인트: 충전 가능, 환불 가능한 금액',
-                    '• 마일리지: 문자발송 시 사용가능 (환불불가)',
-                    '• 각 항목별 금액 표시'
-                ],
-                api: 'GET /api/users/me/balance'
-            },
-            // 4. 충전/관리 드롭다운
-            {
-                selector: '#chargeDropdown',
-                title: '충전/관리 드롭다운',
-                position: { top: '10px', right: '10px' },
-                function: '결제 관련 메뉴 빠른 접근',
-                behavior: [
-                    '【버튼 스타일】',
-                    '• 파란색 Primary 버튼 + 아래 화살표',
-                    '【마우스 호버 또는 클릭 시 드롭다운 표시】',
-                    '• 충전하기: payment-charge.html 이동',
-                    '• 충전내역: payment-history.html 이동',
-                    '• 세금계산서 발행: payment-tax.html 이동',
-                    '【드롭다운 닫힘】',
-                    '• 외부 클릭 시 자동 닫힘',
-                    '• 메뉴 항목 클릭 후 자동 닫힘'
-                ]
-            },
-            // 5. 사용자 드롭다운
-            {
-                selector: '#userDropdown',
-                title: '사용자 드롭다운',
-                position: { top: '10px', right: '10px' },
-                function: '마이페이지 메뉴 및 로그아웃 접근',
-                behavior: [
-                    '【버튼 스타일】',
-                    '• "홍길동" + 아래 화살표 (사용자 이름 표시)',
-                    '• 아웃라인 스타일 버튼',
-                    '【마우스 호버 또는 클릭 시 드롭다운 표시】',
-                    '• 내 정보 수정: mypage-profile.html 이동',
-                    '• 비밀번호 변경: mypage-password.html 이동',
-                    '• 발신번호 관리: mypage-caller-number.html 이동',
-                    '• ─── (구분선) ───',
-                    '• 로그아웃: localStorage 초기화 후 index.html 이동',
-                    '【드롭다운 닫힘】',
-                    '• 외부 클릭 시 자동 닫힘'
-                ]
-            },
-            // ===== 환영 헤더 영역 =====
-            // 6. 환영 헤더
-            {
-                selector: '#welcomeHeader',
-                title: '환영 헤더',
-                position: { top: '10px', left: '10px' },
-                function: '로그인 사용자 환영 메시지 및 빠른 액션 제공',
-                behavior: [
-                    '사용자 이름 동적 표시 (예: "홍길동님, 안녕하세요!")',
-                    '오늘 날짜 및 요일 표시',
-                    '빠른 발송 버튼 그룹 제공'
-                ],
-                api: 'GET /api/users/me'
-            },
-            // 2. 문자 발송 바로가기
-            {
-                selector: '#quickSms',
-                title: '문자 발송 바로가기',
-                position: { top: '-10px', left: '-15px' },
-                function: 'SMS/LMS/MMS 발송 페이지 빠른 이동',
-                behavior: [
-                    '클릭 시 message-send-general.html 이동',
-                    '아이콘 + 텍스트 버튼'
-                ]
-            },
-            // 3. 알림톡 발송 바로가기
-            {
-                selector: '#quickAlimtalk',
-                title: '알림톡 발송 바로가기',
-                position: { top: '-10px', left: '-15px' },
-                function: '카카오 알림톡 발송 페이지 빠른 이동',
-                behavior: [
-                    '클릭 시 kakao-send-alimtalk.html 이동',
-                    '발신프로필 등록 필요 안내'
-                ]
-            },
-            // 4. 브랜드메시지 발송 바로가기
-            {
-                selector: '#quickBrandtalk',
-                title: '브랜드 메시지 바로가기',
-                position: { top: '-10px', left: '-15px' },
-                function: '카카오 브랜드 메시지 발송 페이지 빠른 이동',
-                behavior: [
-                    '클릭 시 kakao-send-brandtalk.html 이동',
-                    '브랜드 메시지 신청 완료 회원만 사용 가능'
-                ]
-            },
-            // ===== 발송 현황 카드 =====
-            // 5. 발송 성공률 카드
-            {
-                selector: '#successRateCard',
-                title: '발송 성공률 카드',
-                position: { top: '50px', left: '20px' },
-                function: '최근 30일 발송 성공률 게이지 및 상세 통계',
-                behavior: [
-                    '원형 게이지로 성공률 시각화',
-                    '페이지 로드 시 카운트업 애니메이션',
-                    '전체 발송/성공/실패/대기/발송중 건수 표시',
-                    '마지막 업데이트 시간 표시'
-                ],
-                api: 'GET /api/statistics/send-rate?days=30'
-            },
-            // 6. 발송 목록 보기 버튼
-            {
-                selector: '#viewSendListBtn',
-                title: '발송 목록 보기',
-                position: { top: '-10px', left: '-15px' },
-                function: '발송 결과 상세 목록 페이지로 이동',
-                behavior: [
-                    '클릭 시 send-result.html 이동',
-                    '전체 발송 이력 및 상세 현황 확인'
-                ]
-            },
-            // 7. 나의 사용 통계 카드
-            {
-                selector: '#myUsageStatsCard',
-                title: '나의 사용 통계',
-                position: { top: '10px', left: '10px' },
-                function: '사용자 개인 발송 통계 요약 정보',
-                behavior: [
-                    '누적 발송 요청 건수 표시',
-                    '현재 잔액으로 발송 가능한 SMS 건수',
-                    '평균 발송 주기 (일/주/월)',
-                    '관리 고객(주소록) 수',
-                    '각 항목 클릭 시 상세 페이지 이동'
-                ],
-                api: 'GET /api/users/me/statistics'
-            },
-            // ===== 상담 안내 영역 =====
-            // 8. 상담 안내 카드
-            {
-                selector: '#consultationCard',
-                title: '상담 안내 카드',
-                position: { top: '10px', left: '10px' },
-                function: '대량 발송 기업고객 전환 유도',
-                behavior: [
-                    '대량 발송 혜택 안내',
-                    '상담 신청 버튼으로 모달 호출'
-                ]
-            },
-            // 9. 상담 신청 버튼
-            {
-                selector: '#consultationBtn',
-                title: '상담 신청 버튼',
-                position: { top: '-10px', left: '-15px' },
-                function: '대량 발송 견적 상담 신청 모달 호출',
-                behavior: [
-                    '클릭 시 상담 신청 모달 오픈',
-                    '기업 정보 입력 후 상담 요청'
-                ]
-            },
-            // ===== 배너 및 공지 =====
-            // 10. 마케팅 배너
-            {
-                selector: '#bannerCarousel',
-                title: '마케팅 배너',
-                position: { top: '20px', left: '20px' },
-                function: '이벤트, 프로모션, 가이드 안내 롤링 배너',
-                behavior: [
-                    '5초 간격 자동 롤링',
-                    '좌우 화살표 버튼으로 수동 전환',
-                    '인디케이터로 현재 슬라이드 위치 표시',
-                    '마우스 오버 시 자동 롤링 정지',
-                    '배너 클릭 시 해당 이벤트/가이드 페이지 이동'
-                ]
-            },
-            // 11. 공지사항 카드
-            {
-                selector: '#noticeCard',
-                title: '공지사항 카드',
-                position: { top: '10px', left: '10px' },
-                function: '최신 서비스 공지사항 빠른 확인',
-                behavior: [
-                    '최신 3개 공지 목록 표시',
-                    '제목 클릭 시 상세 페이지 이동',
-                    '날짜 및 중요도 표시'
-                ],
-                api: 'GET /api/notices?limit=3'
-            },
-            // 12. 공지사항 더보기 링크
-            {
-                selector: '#noticeMoreLink',
-                title: '더보기 링크',
-                position: { top: '-10px', left: '-15px' },
-                function: '공지사항 전체 목록 페이지로 이동',
-                behavior: [
-                    '클릭 시 support-notice.html 이동',
-                    '검색 및 카테고리 필터링 가능'
-                ]
-            },
-            // ===== 잔액 및 통계 =====
-            // 13. 잔액 카드
-            {
-                selector: '#pointsCard',
-                title: '잔액 카드',
-                position: { top: '10px', left: '10px' },
-                function: '현재 보유 포인트/마일리지 잔액 표시',
-                behavior: [
-                    '포인트(P) 금액 표시 - 충전/사용 가능',
-                    '마일리지(M) 금액 표시 - 발송에만 사용',
-                    '천 단위 콤마 포맷팅',
-                    '잔액 부족 시 경고 색상 표시'
-                ],
-                api: 'GET /api/users/me/balance'
-            },
-            // 14. 충전하기 버튼
-            {
-                selector: '#chargeBtn',
-                title: '충전하기 버튼',
-                position: { top: '-10px', left: '-15px' },
-                function: '포인트 충전 페이지로 이동',
-                behavior: [
-                    '클릭 시 payment-charge.html 이동',
-                    '신용카드, 실시간계좌이체, 가상계좌 결제 지원'
-                ]
-            },
-            // 15. 메시지 통계 카드
-            {
-                selector: '#messageStatsCard',
-                title: '메시지 통계 카드',
-                position: { top: '10px', left: '10px' },
-                function: '최근 30일 메시지 유형별 발송 비율 시각화',
-                behavior: [
-                    'SMS, LMS, MMS, 알림톡, 브랜드 메시지 구분',
-                    '프로그레스 바로 비율 시각화',
-                    '건수 및 퍼센트 표시'
-                ],
-                api: 'GET /api/statistics/messages?days=30'
-            },
-            // ===== 상담 신청서 모달 =====
-            // 16. 상담 신청서 모달
-            {
-                selector: '#consultationModal',
-                title: '상담 신청서 모달',
-                position: { top: '60px', left: '20px' },
-                function: '대량 발송 견적 상담 신청 폼',
-                behavior: [
-                    '회사명, 담당자명, 연락처, 이메일 필수 입력',
-                    '관심 메시지 유형 체크박스 (복수 선택)',
-                    '예상 발송량 드롭다운 선택',
-                    '추가 문의사항 자유 입력',
-                    'ESC 키 또는 배경 클릭으로 닫기 가능'
-                ],
-                api: 'POST /api/consultation'
-            },
-            // 17. 모달 닫기 버튼
-            {
-                selector: '#consultationModal .modal-close',
-                title: '모달 닫기',
-                position: { top: '5px', right: '5px' },
-                function: '상담 신청 취소 및 모달 닫기',
-                behavior: [
-                    '클릭 시 모달 닫힘',
-                    '입력 내용 초기화'
-                ]
-            },
-            // 18. 회사명 입력
-            {
-                selector: '#companyName',
-                title: '회사명 입력',
-                position: { top: '-5px', left: '-10px' },
-                function: '상담 요청 기업/단체명 입력',
-                behavior: [
-                    '필수 입력 항목',
-                    '미입력 시 제출 불가'
-                ],
-                tags: [{ text: '필수', type: 'required' }]
-            },
-            // 19. 담당자명 입력
-            {
-                selector: '#contactName',
-                title: '담당자명 입력',
-                position: { top: '-5px', left: '-10px' },
-                function: '상담 담당자 성함 입력',
-                behavior: [
-                    '필수 입력 항목',
-                    '상담 회신 시 호칭으로 사용'
-                ],
-                tags: [{ text: '필수', type: 'required' }]
-            },
-            // 20. 연락처 입력
-            {
-                selector: '#contactPhone',
-                title: '연락처 입력',
-                position: { top: '-5px', left: '-10px' },
-                function: '연락 가능한 전화번호 입력',
-                behavior: [
-                    '필수 입력 항목',
-                    '010-0000-0000 형식',
-                    '유선/휴대폰 모두 가능'
-                ],
-                tags: [{ text: '필수', type: 'required' }]
-            },
-            // 21. 이메일 입력
-            {
-                selector: '#contactEmail',
-                title: '이메일 입력',
-                position: { top: '-5px', left: '-10px' },
-                function: '견적서 및 상담 답변 수신 이메일',
-                behavior: [
-                    '필수 입력 항목',
-                    '이메일 형식 유효성 검사',
-                    '견적서 PDF 발송 주소로 활용'
-                ],
-                tags: [{ text: '필수', type: 'required' }]
-            },
-            // 22. 메시지 유형 선택
-            {
-                selector: '#consultationForm input[name="messageType"]',
-                title: '메시지 유형 선택',
-                position: { top: '-5px', left: '-40px' },
-                function: '관심 메시지 서비스 선택 (복수 선택 가능)',
-                behavior: [
-                    '일반문자 (SMS/LMS/MMS)',
-                    '광고문자',
-                    '선거문자',
-                    '카카오 알림톡',
-                    '카카오 브랜드메시지'
-                ]
-            },
-            // 23. 예상 발송량 선택
-            {
-                selector: '#consultationForm select',
-                title: '예상 발송량 선택',
-                position: { top: '-5px', left: '-10px' },
-                function: '월간 예상 메시지 발송 건수 선택',
-                behavior: [
-                    '월 1만건 미만',
-                    '월 1만~5만건',
-                    '월 5만~10만건',
-                    '월 10만건 이상',
-                    '대량 할인 견적 산정 기준'
-                ]
-            },
-            // 24. 추가 문의사항
-            {
-                selector: '#consultationForm textarea',
-                title: '추가 문의사항',
-                position: { top: '5px', right: '5px' },
-                function: '상세 요청사항 및 질문 입력',
-                behavior: [
-                    '선택 입력 항목',
-                    '궁금한 점 자유롭게 입력'
-                ]
-            },
-            // 25. 취소 버튼
-            {
-                selector: '#consultationModal .modal-footer .btn-outline',
-                title: '취소 버튼',
-                position: { top: '-5px', left: '-10px' },
-                function: '상담 신청 취소 및 모달 닫기',
-                behavior: [
-                    '클릭 시 모달 닫힘',
-                    '입력 내용 초기화'
-                ]
-            },
-            // 26. 신청하기 버튼
-            {
-                selector: '#consultationModal .modal-footer .btn-primary',
-                title: '신청하기 버튼',
-                position: { top: '-5px', right: '-10px' },
-                function: '상담 신청 제출',
-                behavior: [
-                    '필수 입력값 검증',
-                    '검증 실패 시 에러 메시지 표시',
-                    '성공 시 완료 토스트 표시 후 모달 닫힘'
-                ],
-                api: 'POST /api/consultation',
-                tags: [{ text: 'API', type: 'api' }]
-            }
+        var mainSpecData = [
+            { selector: '.header', title: '1. GNB 헤더', position: { top: '10px', left: '10px' }, description: '전역 네비게이션', function: '서비스 메뉴·잔액·마이페이지', behavior: ['로고 클릭 시 main.html', '스크롤 시 상단 고정'] },
+            { selector: '.caller-banner', title: '2. 발신번호 등록 배너', position: { top: '10px', left: '10px' }, description: '상단 고정 배너', function: '발신번호 미등록 시 안내', behavior: ['발신번호 등록 필요 문구', '등록하기 → mypage-caller-number.html'] },
+            { selector: '#welcomeHeader', title: '3. 환영 헤더', position: { top: '10px', left: '10px' }, description: '인사 + 퀵 액션', function: '사용자명·날짜 표시, 빠른 이동', behavior: ['안녕하세요, OOO님', '문자 발송 / 알림톡 / 브랜드 메시지 / 발송 현황'], api: 'GET /api/users/me' },
+            { selector: '#successRateCard', title: '4. 발송 성공률', position: { top: '20px', left: '20px' }, description: '벤토 카드', function: '최근 30일 성공률 게이지·건수', behavior: ['원형 게이지 애니메이션', '전체/성공/실패/대기 건수', '발송 목록 보기 링크'], api: 'GET /api/statistics/send-rate?days=30' },
+            { selector: '#pointsCard', title: '5. 잔액 카드', position: { top: '10px', left: '10px' }, description: '벤토 카드', function: '총 보유 잔액·포인트·마일리지', behavior: ['P/M 금액', '충전하기 → payment-charge.html'], api: 'GET /api/users/me/balance' },
+            { selector: '#dashboardSummary', title: '6. 회원 정보', position: { top: '10px', left: '10px' }, description: '벤토 카드', function: '회원유형·등급·발신번호·발송 가능 건수', behavior: ['개인/기업/선거회원', '발신번호 N건 등록됨', 'SMS/LMS/MMS/알림톡/브랜드 pill'] },
+            { selector: '#myUsageStatsCard', title: '7. 나의 사용 통계', position: { top: '10px', left: '10px' }, description: '벤토 카드', function: '개인 발송·고객 통계 요약', behavior: ['누적 발송 성공', 'SMS 발송 가능', '발송 주기', '관리중인 고객'], api: 'GET /api/users/me/statistics' },
+            { selector: '#consultationCard', title: '8. 상담 카드', position: { top: '10px', left: '10px' }, description: '벤토 카드', function: '대량 발송 상담 신청 유도', behavior: ['상담 신청하기 클릭 시 상담 모달 오픈'] },
+            { selector: '#bannerCarousel', title: '9. 롤링 배너', position: { top: '10px', left: '10px' }, description: '벤토 카드', function: '가이드·이벤트 배너', behavior: ['5초 자동 전환', '마우스 오버 시 정지', '이전/다음 버튼'] },
+            { selector: '#noticeCard', title: '10. 공지사항', position: { top: '10px', left: '10px' }, description: '벤토 카드', function: '최신 공지 목록', behavior: ['최신 4건', '더보기 → support-notice.html'], api: 'GET /api/notices?limit=4' },
+            { selector: '#messageStatsCard', title: '11. 메시지 분석', position: { top: '10px', left: '10px' }, description: '벤토 카드', function: '최근 30일 유형별 발송 비율', behavior: ['SMS/LMS/MMS/알림톡/브랜드 %·프로그레스 바'], api: 'GET /api/statistics/messages?days=30' },
+            { selector: '#consultationModal', title: '12. 상담 신청 모달', position: { top: '60px', left: '20px' }, description: '모달', function: '견적 상담 신청 폼', behavior: ['회사명·담당자·연락처·이메일 필수', '메시지 유형·예상 발송량·상담 내용', 'ESC·취소로 닫기'], api: 'POST /api/consultation' }
         ];
-        initSpecOverlay(specData);
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() { if (typeof initSpecOverlay === 'function') initSpecOverlay(mainSpecData); }, 500);
+        });
     </script>
 </body>
 </html>
-

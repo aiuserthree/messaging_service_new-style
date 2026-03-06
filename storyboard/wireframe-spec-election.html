@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -8,8 +8,8 @@
     <style>
         .page-nav { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
         .page-nav-btn { padding: 10px 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: white; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
-        .page-nav-btn:hover { border-color: #2563eb; color: #2563eb; }
-        .page-nav-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+        .page-nav-btn:hover { border-color: #7a9e2e; color: #7a9e2e; }
+        .page-nav-btn.active { background: #7a9e2e; color: white; border-color: #7a9e2e; }
         .page-content { display: none; }
         .page-content.active { display: block; }
         .spec-section { display: none; }
@@ -25,7 +25,7 @@
         .mock-radio-group { display: flex; gap: 16px; flex-wrap: wrap; }
         .mock-radio-item { display: flex; align-items: center; gap: 6px; font-size: 14px; }
         .mock-btn { padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; }
-        .mock-btn-primary { background: #2563eb; color: white; }
+        .mock-btn-primary { background: #7a9e2e; color: white; }
         .mock-btn-outline { background: white; border: 1px solid #e2e8f0; color: #1e293b; }
         .mock-btn-danger { background: #dc2626; color: white; }
         .mock-btn-group { display: flex; gap: 8px; }
@@ -37,7 +37,7 @@
         .mock-error { background: #fee2e2; border: 1px solid #fecaca; border-radius: 8px; padding: 12px; margin-top: 8px; font-size: 13px; color: #dc2626; }
         .mock-tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 2px solid #e2e8f0; }
         .mock-tab { padding: 14px 24px; cursor: pointer; font-weight: 500; color: #64748b; border-bottom: 2px solid transparent; margin-bottom: -2px; }
-        .mock-tab.active { color: #2563eb; border-bottom-color: #2563eb; }
+        .mock-tab.active { color: #7a9e2e; border-bottom-color: #7a9e2e; }
         .mock-cost-info { background: #f8fafc; border-radius: 8px; padding: 16px; margin-top: 20px; }
         .mock-cost-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
         .mock-cost-row.total { border-top: 1px solid #e2e8f0; margin-top: 8px; padding-top: 12px; font-weight: 600; }
@@ -59,7 +59,7 @@
         .mock-modal-body { padding: 24px; max-height: 400px; overflow-y: auto; }
         .mock-modal-footer { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid #f1f5f9; background: #f8fafc; }
         .mock-file-upload { border: 2px dashed #e2e8f0; border-radius: 8px; padding: 24px; text-align: center; cursor: pointer; }
-        .mock-file-upload:hover { border-color: #2563eb; background: rgba(37,99,235,0.02); }
+        .mock-file-upload:hover { border-color: #7a9e2e; background: rgba(37,99,235,0.02); }
     </style>
 </head>
 <body>
@@ -101,7 +101,7 @@
                             <a href="#" class="mock-nav-item">주소록</a>
                         </nav>
                         <div class="mock-header-actions">
-                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #2563eb;">1,000,000P</strong></span>
+                            <span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;"><span style="color: #64748b;">잔액</span> <strong style="color: #7a9e2e;">1,000,000P</strong></span>
                             <button class="mock-btn mock-btn-primary" style="padding: 8px 16px; font-size: 13px;">충전하기</button>
                         </div>
                     </div>
@@ -184,7 +184,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div style="margin-top: 8px; font-size: 13px; color: #64748b;">총 <strong style="color: #2563eb;">2</strong>명</div>
+                                    <div style="margin-top: 8px; font-size: 13px; color: #64748b;">총 <strong style="color: #7a9e2e;">2</strong>명</div>
                                 </div>
 
                                 <!-- 7. 메시지 타입 -->
@@ -220,7 +220,7 @@
                                     <div class="mock-var-btns">
                                         <button class="mock-var-btn">#{이름}</button>
                                         <button class="mock-var-btn">#{전화번호}</button>
-                                        <button class="mock-var-btn" style="background: #dbeafe; color: #2563eb;" onclick="goToModal('modal-template')">템플릿 선택</button>
+                                        <button class="mock-var-btn" style="background: #f1f8e9; color: #7a9e2e;" onclick="goToModal('modal-template')">템플릿 선택</button>
                                     </div>
                                     <textarea class="mock-textarea" placeholder="메시지 내용을 입력하세요"></textarea>
                                     <div style="text-align: right; font-size: 12px; color: #64748b; margin-top: 4px;">0 / 90 바이트</div>
@@ -258,7 +258,7 @@
                                     <div class="mock-cost-row"><span>단가</span><span>20원</span></div>
                                     <div class="mock-cost-row"><span>예상 발송 마일리지</span><span>0</span></div>
                                     <div class="mock-cost-row"><span>예상 발송 포인트</span><span>40</span></div>
-                                    <div class="mock-cost-row total"><span>발송 후 예상 잔여 포인트</span><span style="color: #2563eb; font-size: 18px;">999,960P</span></div>
+                                    <div class="mock-cost-row total"><span>발송 후 예상 잔여 포인트</span><span style="color: #7a9e2e; font-size: 18px;">999,960P</span></div>
                                 </div>
 
                                 <!-- 15. 액션 버튼 -->
@@ -280,7 +280,7 @@
                                         <div class="mock-phone-screen">
                                             <div class="mock-phone-header">010-1234-5678</div>
                                             <div class="mock-message-bubble">
-                                                <span style="color: #2563eb; font-weight: 600;">(선거운동정보)</span><br>
+                                                <span style="color: #7a9e2e; font-weight: 600;">(선거운동정보)</span><br>
                                                 메시지 내용을 입력하세요
                                                 <div style="margin-top: 12px; font-size: 11px; color: #64748b; border-top: 1px dashed #d1d5db; padding-top: 8px;">
                                                     불법수집정보 신고 : 1390<br>
@@ -302,7 +302,7 @@
                         <span class="spec-marker" data-num="a1" style="top: 50%; left: 8px; transform: translateY(-50%);">1</span>
                         <div class="mock-logo"><span>Tokbell</span></div>
                         <nav class="mock-nav"><a href="#" class="mock-nav-item active">선거문자</a></nav>
-                        <div class="mock-header-actions"><span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;">잔액 <strong style="color: #2563eb;">1,000,000P</strong></span></div>
+                        <div class="mock-header-actions"><span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;">잔액 <strong style="color: #7a9e2e;">1,000,000P</strong></span></div>
                     </div>
                     <div style="padding: 24px; background: #f8fafc; min-height: 600px;">
                         <div class="marker-wrap" style="margin-bottom: 20px;">
@@ -334,7 +334,7 @@
                                 <div class="marker-wrap" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px;">
                                     <span class="spec-marker" data-num="a5" style="top: -12px; left: 10px;">5</span>
                                     <div style="font-weight: 600; margin-bottom: 12px;">📁 폴더/그룹</div>
-                                    <div style="padding: 8px; background: #dbeafe; border-radius: 6px; margin-bottom: 4px; cursor: pointer;">전체 (150)</div>
+                                    <div style="padding: 8px; background: #f1f8e9; border-radius: 6px; margin-bottom: 4px; cursor: pointer;">전체 (150)</div>
                                     <div style="padding: 8px 8px 8px 24px; border-radius: 6px; margin-bottom: 4px; cursor: pointer;">📁 선거구A (50)</div>
                                     <div style="padding: 8px 8px 8px 40px; border-radius: 6px; margin-bottom: 4px; cursor: pointer; color: #64748b;">ㄴ 지지자 (30)</div>
                                     <div style="padding: 8px 8px 8px 40px; border-radius: 6px; margin-bottom: 4px; cursor: pointer; color: #64748b;">ㄴ 일반 (20)</div>
@@ -373,7 +373,7 @@
                         <span class="spec-marker" data-num="r1" style="top: 50%; left: 8px; transform: translateY(-50%);">1</span>
                         <div class="mock-logo"><span>Tokbell</span></div>
                         <nav class="mock-nav"><a href="#" class="mock-nav-item active">선거문자</a></nav>
-                        <div class="mock-header-actions"><span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;">잔액 <strong style="color: #2563eb;">1,000,000P</strong></span></div>
+                        <div class="mock-header-actions"><span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;">잔액 <strong style="color: #7a9e2e;">1,000,000P</strong></span></div>
                     </div>
                     <div style="padding: 24px; background: #f8fafc; min-height: 600px;">
                         <div class="marker-wrap" style="margin-bottom: 20px;">
@@ -436,7 +436,7 @@
                         <span class="spec-marker" data-num="t1" style="top: 50%; left: 8px; transform: translateY(-50%);">1</span>
                         <div class="mock-logo"><span>Tokbell</span></div>
                         <nav class="mock-nav"><a href="#" class="mock-nav-item active">선거문자</a></nav>
-                        <div class="mock-header-actions"><span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;">잔액 <strong style="color: #2563eb;">1,000,000P</strong></span></div>
+                        <div class="mock-header-actions"><span style="padding: 8px 16px; background: #f8fafc; border-radius: 8px; font-size: 13px;">잔액 <strong style="color: #7a9e2e;">1,000,000P</strong></span></div>
                     </div>
                     <div style="padding: 24px; background: #f8fafc; min-height: 600px;">
                         <div class="marker-wrap" style="margin-bottom: 20px;">
@@ -470,7 +470,7 @@
                                 <span class="spec-marker" data-num="t5" style="top: -12px; right: 10px;">5</span>
                                 <thead><tr><th style="width:40px;"><input type="checkbox"></th><th>템플릿명</th><th>타입</th><th>내용 미리보기</th><th>등록일</th><th>관리</th></tr></thead>
                                 <tbody>
-                                    <tr><td><input type="checkbox"></td><td>선거 안내</td><td><span style="background: #dbeafe; padding: 2px 8px; border-radius: 4px; font-size: 12px;">SMS</span></td><td style="color: #64748b; max-width: 300px; overflow: hidden; text-overflow: ellipsis;">안녕하세요, 선거 안내 문자입니다...</td><td>2024-01-15</td><td><button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;" onclick="goToModal('modal-template-edit')">수정</button> <button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;">삭제</button> <button class="mock-btn mock-btn-primary" style="padding: 4px 8px; font-size: 12px;">사용</button></td></tr>
+                                    <tr><td><input type="checkbox"></td><td>선거 안내</td><td><span style="background: #f1f8e9; padding: 2px 8px; border-radius: 4px; font-size: 12px;">SMS</span></td><td style="color: #64748b; max-width: 300px; overflow: hidden; text-overflow: ellipsis;">안녕하세요, 선거 안내 문자입니다...</td><td>2024-01-15</td><td><button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;" onclick="goToModal('modal-template-edit')">수정</button> <button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;">삭제</button> <button class="mock-btn mock-btn-primary" style="padding: 4px 8px; font-size: 12px;">사용</button></td></tr>
                                     <tr><td><input type="checkbox"></td><td>후보자 소개</td><td><span style="background: #d1fae5; padding: 2px 8px; border-radius: 4px; font-size: 12px;">LMS</span></td><td style="color: #64748b; max-width: 300px; overflow: hidden; text-overflow: ellipsis;">후보자 소개 메시지입니다. 저는...</td><td>2024-01-14</td><td><button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;" onclick="goToModal('modal-template-edit')">수정</button> <button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;">삭제</button> <button class="mock-btn mock-btn-primary" style="padding: 4px 8px; font-size: 12px;">사용</button></td></tr>
                                     <tr><td><input type="checkbox"></td><td>투표 독려</td><td><span style="background: #fef3c7; padding: 2px 8px; border-radius: 4px; font-size: 12px;">MMS</span></td><td style="color: #64748b; max-width: 300px; overflow: hidden; text-overflow: ellipsis;">투표에 참여해 주세요! 소중한...</td><td>2024-01-13</td><td><button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;" onclick="goToModal('modal-template-edit')">수정</button> <button class="mock-btn mock-btn-outline" style="padding: 4px 8px; font-size: 12px;">삭제</button> <button class="mock-btn mock-btn-primary" style="padding: 4px 8px; font-size: 12px;">사용</button></td></tr>
                                 </tbody>
@@ -578,11 +578,11 @@
                                     </div>
                                     <div style="display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 14px; flex-wrap: wrap; gap: 8px;">
                                         <span>현재 페이지 : <strong>1 / 5</strong></span>
-                                        <span>누적 발송 건수 : <strong style="color: #2563eb;">45 / 100</strong> 건</span>
+                                        <span>누적 발송 건수 : <strong style="color: #7a9e2e;">45 / 100</strong> 건</span>
                                     </div>
 
                                     <!-- 이용방법 안내 -->
-                                    <div style="background: #dbeafe; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
+                                    <div style="background: #f1f8e9; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
                                         <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">📋 이용방법 안내</h4>
                                         <ol style="font-size: 13px; margin: 0; padding-left: 20px; line-height: 1.8;">
                                             <li>오른쪽의 20개씩 나오는 수신번호 리스트를 하나씩(선택 및 마우스 드래그) 선택합니다.</li>
@@ -621,7 +621,7 @@
                                                 수신번호 리스트 (1~20)
                                             </div>
                                             <div style="max-height: 320px; overflow-y: auto;">
-                                                <div style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; cursor: pointer; background: #dbeafe;"><span>1. 홍길동</span><span style="color: #64748b;">010-1234-5678</span></div>
+                                                <div style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; cursor: pointer; background: #f1f8e9;"><span>1. 홍길동</span><span style="color: #64748b;">010-1234-5678</span></div>
                                                 <div style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; cursor: pointer;"><span>2. 김철수</span><span style="color: #64748b;">010-2345-6789</span></div>
                                                 <div style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; cursor: pointer;"><span>3. 이영희</span><span style="color: #64748b;">010-3456-7890</span></div>
                                                 <div style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; cursor: pointer;"><span>4. 박민수</span><span style="color: #64748b;">010-4567-8901</span></div>
@@ -643,7 +643,7 @@
                                                 <div style="padding: 8px 12px; display: flex; justify-content: space-between; cursor: pointer;"><span>20. 현빈</span><span style="color: #64748b;">010-0000-1111</span></div>
                                             </div>
                                             <div style="background: #f8fafc; padding: 8px 12px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
-                                                ✓ 발송완료 | 🚫 수신거부 | <span style="background: #dbeafe; padding: 0 4px;">선택됨</span>
+                                                ✓ 발송완료 | 🚫 수신거부 | <span style="background: #f1f8e9; padding: 0 4px;">선택됨</span>
                                             </div>
                                         </div>
                                     </div>
@@ -688,7 +688,7 @@
                                         <span>예상 차감 포인트</span><span>0원</span>
                                     </div>
                                     <div style="display: flex; justify-content: space-between; font-size: 14px;">
-                                        <span>현재 잔액</span><span style="color: #2563eb; font-weight: 600;">1,000,000원</span>
+                                        <span>현재 잔액</span><span style="color: #7a9e2e; font-weight: 600;">1,000,000원</span>
                                     </div>
                                 </div>
                                 <div class="mock-modal-footer">
@@ -1072,7 +1072,7 @@
                 const modal = document.getElementById(modalId);
                 if (modal) {
                     modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    modal.style.boxShadow = '0 0 0 4px #2563eb, 0 0 20px rgba(37, 99, 235, 0.5)';
+                    modal.style.boxShadow = '0 0 0 4px #7a9e2e, 0 0 20px rgba(37, 99, 235, 0.5)';
                     setTimeout(() => { modal.style.boxShadow = ''; }, 2000);
                 }
             }, 100);

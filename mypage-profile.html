@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -13,8 +13,8 @@
 }
 
 :root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
+    --primary-color: #7a9e2e;
+    --primary-hover: #6d9230;
     --secondary-color: #64748b;
     --success-color: #10b981;
     --danger-color: #ef4444;
@@ -773,7 +773,7 @@ body {
     padding: 6px 12px; background: #fff; border-radius: 10px; font-size: 13px; color: #475569;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
-.dashboard-summary-send-badge span:last-child { font-weight: 700; color: #2563eb; }
+.dashboard-summary-send-badge span:last-child { font-weight: 700; color: #7a9e2e; }
 @media (max-width: 1024px) {
     .dashboard-summary-grid { grid-template-columns: repeat(2, 1fr); }
     .dashboard-summary-item { padding-left: 0; border-left: none; padding-top: 16px; padding-bottom: 16px; border-top: 1px solid #e2e8f0; }
@@ -1203,7 +1203,6 @@ body {
                 </div>
                 <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                     <button type="button" class="btn btn-primary" onclick="saveBusinessInfo()">저장하기</button>
-                    <button type="button" class="btn btn-outline" onclick="resetBusinessInfo()">취소</button>
                     <button type="button" class="btn btn-primary" onclick="openModal('taxAutoApplyModal')">세금계산서 자동발행 신청</button>
                 </div>
             </div>
@@ -1845,10 +1844,6 @@ function submitTaxAutoApply() {
 
         function saveBusinessInfo() {
             showToast('기업 정보가 저장되었습니다.', 'success');
-        }
-        function resetBusinessInfo() {
-            if (!confirm('기업 정보 변경사항을 취소하시겠습니까?')) return;
-            showToast('기업 정보가 초기화되었습니다.', 'info');
         }
 
         // 사업자등록번호 자동 포맷팅

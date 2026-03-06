@@ -1,4 +1,4 @@
-/* 톡벨 화면설계서 공통 스타일 */
+﻿/* 톡벨 화면설계서 공통 스타일 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
 
 :root {
@@ -799,7 +799,7 @@ body {
 
 /* Additional Mock Elements */
 .hero-section {
-    background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%);
+    background: linear-gradient(135deg, #f1f8e9 0%, #7dd3fc 100%);
     padding: 60px 40px;
     text-align: center;
 }

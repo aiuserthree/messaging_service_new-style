@@ -1,4 +1,4 @@
-// 공통 헤더 생성 함수
+﻿// 공통 헤더 생성 함수
 function createHeader(activeMenu = '') {
     // GNB 대메뉴 구조: 문자발송 | 선거문자 | 카카오톡 | 주소록 | 발송현황 (5개)
     const menuStructure = {
@@ -267,7 +267,7 @@ function createHeader(activeMenu = '') {
             
             .header-dropdown-item:hover {
                 background: #f8fafc;
-                color: #2563eb;
+                color: #7a9e2e;
             }
             
             .header-dropdown-divider {
@@ -280,7 +280,7 @@ function createHeader(activeMenu = '') {
             <div class="header-content">
                 <div class="logo">
                     <a href="main.html" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
-                        <img src="img/logo/tokbell_logo.png" alt="Tokbell" class="header-logo" style="height: 32px; width: auto;" />
+                        <img src="img/logo/tokbell_logo.png" alt="Tokbell" class="header-logo" style="height: 24px; width: auto;" />
                     </a>
                 </div>
                 <nav class="main-nav">
@@ -608,8 +608,8 @@ function createFloatingMenu() {
             }
             
             .floating-menu-icon-item.blue {
-                background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-                color: #2563eb;
+                background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+                color: #7a9e2e;
             }
             
             .floating-menu-icon-item.green {
@@ -777,7 +777,7 @@ function createFloatingMenu() {
             
             .header-dropdown-item:hover {
                 background: #f8fafc;
-                color: #2563eb;
+                color: #7a9e2e;
             }
             
             .header-dropdown-divider {

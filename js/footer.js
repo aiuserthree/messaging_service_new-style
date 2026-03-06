@@ -1,4 +1,4 @@
-// 공통 푸터 생성 함수
+﻿// 공통 푸터 생성 함수
 function createFooter() {
     return `
         <footer class="footer">
@@ -47,10 +47,11 @@ function createFooter() {
         </footer>
         <style>
             .footer {
-                background-color: var(--text-primary);
-                color: var(--surface-color);
+                background-color: #ffffff;
+                color: var(--text-primary, #202124);
                 padding: 40px 24px 24px;
                 margin-top: 64px;
+                border-top: 1px solid var(--border-color, #dadce0);
             }
             .footer-top-row {
                 max-width: 1400px;
@@ -59,17 +60,17 @@ function createFooter() {
                 flex-wrap: wrap;
                 gap: 8px 24px;
                 padding-bottom: 24px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                border-bottom: 1px solid var(--border-color, #dadce0);
             }
             .footer-top-link {
                 font-size: 14px;
                 font-weight: 500;
-                color: rgba(255, 255, 255, 0.9);
+                color: var(--text-secondary, #5f6368);
                 text-decoration: none;
                 transition: color 0.2s;
             }
             .footer-top-link:hover {
-                color: var(--surface-color);
+                color: var(--primary-color, #7a9e2e);
                 text-decoration: underline;
             }
             .footer-content {
@@ -90,7 +91,7 @@ function createFooter() {
                 font-size: 15px;
                 font-weight: 600;
                 margin-bottom: 14px;
-                color: var(--surface-color);
+                color: var(--text-primary, #202124);
             }
             .footer-info {
                 display: flex;
@@ -99,16 +100,15 @@ function createFooter() {
             }
             .footer-text {
                 font-size: 13px;
-                color: rgba(255, 255, 255, 0.8);
+                color: var(--text-secondary, #5f6368);
                 line-height: 1.6;
                 margin: 0;
             }
             .footer-inline-link {
-                color: rgba(255, 255, 255, 0.9);
+                color: var(--primary-color, #7a9e2e);
                 text-decoration: none;
             }
             .footer-inline-link:hover {
-                color: var(--surface-color);
                 text-decoration: underline;
             }
             .footer-logo-wrap {
@@ -116,18 +116,17 @@ function createFooter() {
                 margin-bottom: 16px;
             }
             .footer-logo {
-                height: 28px;
+                height: 20px;
                 width: auto;
-                max-width: 80px;
+                max-width: 72px;
                 display: block;
                 object-fit: contain;
-                opacity: 0.95;
             }
             .footer-bottom {
                 max-width: 1400px;
                 margin: 0 auto;
                 padding-top: 24px;
-                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                border-top: 1px solid var(--border-color, #dadce0);
                 text-align: center;
             }
             .footer-cert-logos {
@@ -143,11 +142,10 @@ function createFooter() {
                 width: auto;
                 max-width: 120px;
                 object-fit: contain;
-                opacity: 0.9;
             }
             .footer-copyright {
                 font-size: 12px;
-                color: rgba(255, 255, 255, 0.6);
+                color: var(--text-secondary, #5f6368);
                 margin: 0;
             }
             @media (max-width: 768px) {
